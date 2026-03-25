@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English 6 - Mid 2nd Term Test</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            background-color: #f4f4f9;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin: 5px 0;
+            text-transform: uppercase;
+        }
+        .header h2 {
+            font-size: 18px;
+            margin: 5px 0;
+            font-weight: normal;
+        }
+        h3.section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 30px;
+            text-decoration: underline;
+            font-style: italic;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 5px;
+            padding-left: 20px;
+        }
+        .options label {
+            cursor: pointer;
+            min-width: 150px;
+        }
+        .passage {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #ccc;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        input[type="text"] {
+            border: none;
+            border-bottom: 1px dashed #333;
+            outline: none;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 16px;
+            padding: 0 5px;
+            width: 250px;
+            background: transparent;
+        }
+        input[type="text"].long-input {
+            width: 400px;
+        }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        .result-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+            color: #d9534f;
+        }
+        .correct { color: #28a745; font-weight: bold; }
+        .incorrect { color: #dc3545; font-weight: bold; text-decoration: line-through; }
+        .feedback { color: #d9534f; font-size: 14px; margin-left: 10px; font-style: italic;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>60-Minute of Mid the 2nd Term Test</h1>
+        <h2>Grade 6 - School year: 2025-2026</h2>
+        <h2>Subject: English 6 (Friends Plus)</h2>
+    </div>
+
+    <form id="englishTestForm">
+        
+        <h3 class="section-title">I. Choose the word / phrase (A, B, C or D) that best fits the space in each sentence. (3.5 pts)</h3>
+        
+        <div class="question" id="div-q1">
+            1. Many sumo wrestlers are _____. Some of them weigh around 190 kilos.
+            <div class="options">
+                <label><input type="radio" name="q1" value="A"> A. small</label>
+                <label><input type="radio" name="q1" value="B"> B. blone</label>
+                <label><input type="radio" name="q1" value="C"> C. enormous</label>
+                <label><input type="radio" name="q1" value="D"> D. bald</label>
+            </div>
+            <span class="feedback" id="fb-q1"></span>
+        </div>
+
+        <div class="question" id="div-q2">
+            2. My friends don't mind _____ many different food.
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> A. try</label>
+                <label><input type="radio" name="q2" value="B"> B. tries</label>
+                <label><input type="radio" name="q2" value="C"> C. to try</label>
+                <label><input type="radio" name="q2" value="D"> D. trying</label>
+            </div>
+            <span class="feedback" id="fb-q2"></span>
+        </div>
+
+        <div class="question" id="div-q3">
+            3. There aren't _____ vegetables in the fridge.
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> A. some</label>
+                <label><input type="radio" name="q3" value="B"> B. any</label>
+                <label><input type="radio" name="q3" value="C"> C. a</label>
+                <label><input type="radio" name="q3" value="D"> D. an</label>
+            </div>
+            <span class="feedback" id="fb-q3"></span>
+        </div>
+
+        <div class="question" id="div-q4">
+            4. Her brother _____ to Ha Noi last week.
+            <div class="options">
+                <label><input type="radio" name="q4" value="A"> A. go</label>
+                <label><input type="radio" name="q4" value="B"> B. goes</label>
+                <label><input type="radio" name="q4" value="C"> C. went</label>
+                <label><input type="radio" name="q4" value="D"> D. gone</label>
+            </div>
+            <span class="feedback" id="fb-q4"></span>
+        </div>
+
+        <div class="question" id="div-q5">
+            5. He's one of the most successful _____.
+            <div class="options">
+                <label><input type="radio" name="q5" value="A"> A. athletes</label>
+                <label><input type="radio" name="q5" value="B"> B. athlete</label>
+                <label><input type="radio" name="q5" value="C"> C. athletic</label>
+                <label><input type="radio" name="q5" value="D"> D. athletically</label>
+            </div>
+            <span class="feedback" id="fb-q5"></span>
+        </div>
+
+        <div class="question" id="div-q6">
+            6. We prefer reading _____ watching TV.
+            <div class="options">
+                <label><input type="radio" name="q6" value="A"> A. by</label>
+                <label><input type="radio" name="q6" value="B"> B. with</label>
+                <label><input type="radio" name="q6" value="C"> C. to</label>
+                <label><input type="radio" name="q6" value="D"> D. of</label>
+            </div>
+            <span class="feedback" id="fb-q6"></span>
+        </div>
+
+        <div class="question" id="div-q7">
+            7. There _____ a great football match on TV last night.
+            <div class="options">
+                <label><input type="radio" name="q7" value="A"> A. is</label>
+                <label><input type="radio" name="q7" value="B"> B. are</label>
+                <label><input type="radio" name="q7" value="C"> C. were</label>
+                <label><input type="radio" name="q7" value="D"> D. was</label>
+            </div>
+            <span class="feedback" id="fb-q7"></span>
+        </div>
+
+        <div class="question" id="div-q8">
+            8. _____ is the name of food from Italia.
+            <div class="options">
+                <label><input type="radio" name="q8" value="A"> A. Pasta</label>
+                <label><input type="radio" name="q8" value="B"> B. Fish</label>
+                <label><input type="radio" name="q8" value="C"> C. Meat</label>
+                <label><input type="radio" name="q8" value="D"> D. Fruit</label>
+            </div>
+            <span class="feedback" id="fb-q8"></span>
+        </div>
+
+        <div class="question" id="div-q9">
+            9. "How was the match yesterday?" - "_____"
+            <div class="options">
+                <label><input type="radio" name="q9" value="A"> A. That's good news!</label>
+                <label><input type="radio" name="q9" value="B"> B. The music was really bad.</label>
+                <label><input type="radio" name="q9" value="C"> C. It was brilliant. I enjoyed it a lot.</label>
+                <label><input type="radio" name="q9" value="D"> D. I'm great, thanks.</label>
+            </div>
+            <span class="feedback" id="fb-q9"></span>
+        </div>
+
+        <div class="question" id="div-q10">
+            10. Lan: "Let's play basketball" ➔ Nam: "_____"
+            <div class="options">
+                <label><input type="radio" name="q10" value="A"> A. Not at all.</label>
+                <label><input type="radio" name="q10" value="B"> B. Good idea.</label>
+                <label><input type="radio" name="q10" value="C"> C. No problem</label>
+                <label><input type="radio" name="q10" value="D"> D. Well done</label>
+            </div>
+            <span class="feedback" id="fb-q10"></span>
+        </div>
+
+        <div class="question" id="div-q11">
+            11. Which word has the underlined part pronounced differently from that of the others?
+            <div class="options">
+                <label><input type="radio" name="q11" value="A"> A. <u>h</u>our</label>
+                <label><input type="radio" name="q11" value="B"> B. <u>h</u>ouse</label>
+                <label><input type="radio" name="q11" value="C"> C. <u>h</u>usband</label>
+                <label><input type="radio" name="q11" value="D"> D. <u>h</u>eat</label>
+            </div>
+            <span class="feedback" id="fb-q11"></span>
+        </div>
+
+        <div class="question" id="div-q12">
+            12. Which word has the underlined part pronounced differently from that of the others?
+            <div class="options">
+                <label><input type="radio" name="q12" value="A"> A. wash<u>ed</u></label>
+                <label><input type="radio" name="q12" value="B"> B. want<u>ed</u></label>
+                <label><input type="radio" name="q12" value="C"> C. book<u>ed</u></label>
+                <label><input type="radio" name="q12" value="D"> D. hop<u>ed</u></label>
+            </div>
+            <span class="feedback" id="fb-q12"></span>
+        </div>
+
+        <div class="question" id="div-q13">
+            13. Which word has a different stress pattern from that of the others?
+            <div class="options">
+                <label><input type="radio" name="q13" value="A"> A. Olympics</label>
+                <label><input type="radio" name="q13" value="B"> B. gymnastics</label>
+                <label><input type="radio" name="q13" value="C"> C. athletic</label>
+                <label><input type="radio" name="q13" value="D"> D. Vietnamese</label>
+            </div>
+            <span class="feedback" id="fb-q13"></span>
+        </div>
+
+        <div class="question" id="div-q14">
+            14. Which word has a different stress pattern from that of the others?
+            <div class="options">
+                <label><input type="radio" name="q14" value="A"> A. healthy</label>
+                <label><input type="radio" name="q14" value="B"> B. medal</label>
+                <label><input type="radio" name="q14" value="C"> C. dessert</label>
+                <label><input type="radio" name="q14" value="D"> D. wrestler</label>
+            </div>
+            <span class="feedback" id="fb-q14"></span>
+        </div>
+
+        <h3 class="section-title">II. Look at the signs. Choose the best answer (A, B, C or D) for questions 15 and 16. (0.5 pt)</h3>
+        
+        <div class="question" id="div-q15">
+            15. What does the sign (a) [Do not litter symbol] say?
+            <div class="options">
+                <label><input type="radio" name="q15" value="A"> A. Eat and drink here.</label>
+                <label><input type="radio" name="q15" value="B"> B. No littering.</label>
+                <label><input type="radio" name="q15" value="C"> C. Don't enter here.</label>
+                <label><input type="radio" name="q15" value="D"> D. No smoking.</label>
+            </div>
+            <span class="feedback" id="fb-q15"></span>
+        </div>
+
+        <div class="question" id="div-q16">
+            16. What does the sign (b) [NO FOOD IN POOL AREA symbol] say?
+            <div class="options">
+                <label><input type="radio" name="q16" value="A"> A. You can bring food to this place.</label>
+                <label><input type="radio" name="q16" value="B"> B. There is a restaurant in the pool area.</label>
+                <label><input type="radio" name="q16" value="C"> C. You can cook here.</label>
+                <label><input type="radio" name="q16" value="D"> D. You cannot bring food to this place.</label>
+            </div>
+            <span class="feedback" id="fb-q16"></span>
+        </div>
+
+        <h3 class="section-title">III. Read the following passage. Decide if the statements from 17 to 20 are True or False, and choose the correct answers (A, B, C or D) for questions 21 and 22. (1.5 pts)</h3>
+        <div class="passage">
+            The first modern Olympic Games were in Greece. There were silver medals for winners and bronze medals for second place. There weren't any gold medals. In 1916, 1940 and 1944, there weren't any games because of war. There wasn't an Olympic flag until 1920. The flag of every country in the world has got one of the five Olympic colours in it. Twelve-year-old swimmer Igne Sorensen from Denmark was the youngest medallist in Olympic history. Abebe Bikila from Ethiopia was the first African to win a gold medal after running a marathon without shoes.
+        </div>
+
+        <div class="question" id="div-q17">
+            17. The first modern Olympic Games were in Greece.
+            <div class="options">
+                <label><input type="radio" name="q17" value="True"> True</label>
+                <label><input type="radio" name="q17" value="False"> False</label>
+            </div>
+            <span class="feedback" id="fb-q17"></span>
+        </div>
+
+        <div class="question" id="div-q18">
+            18. There wasn't an Olympic flag before 1920.
+            <div class="options">
+                <label><input type="radio" name="q18" value="True"> True</label>
+                <label><input type="radio" name="q18" value="False"> False</label>
+            </div>
+            <span class="feedback" id="fb-q18"></span>
+        </div>
+
+        <div class="question" id="div-q19">
+            19. Twelve-year-old swimmer Igne Sorensen from Denmark was the youngest medallist in Olympic history.
+            <div class="options">
+                <label><input type="radio" name="q19" value="True"> True</label>
+                <label><input type="radio" name="q19" value="False"> False</label>
+            </div>
+            <span class="feedback" id="fb-q19"></span>
+        </div>
+
+        <div class="question" id="div-q20">
+            20. Abebe Bikila didn't win a gold medal after running a marathon without shoes.
+            <div class="options">
+                <label><input type="radio" name="q20" value="True"> True</label>
+                <label><input type="radio" name="q20" value="False"> False</label>
+            </div>
+            <span class="feedback" id="fb-q20"></span>
+        </div>
+
+        <div class="question" id="div-q21">
+            21. What is the passage mainly about?
+            <div class="options">
+                <label><input type="radio" name="q21" value="A"> A. Olympic Games events</label>
+                <label><input type="radio" name="q21" value="B"> B. SEA games events</label>
+                <label><input type="radio" name="q21" value="C"> C. World cup events</label>
+                <label><input type="radio" name="q21" value="D"> D. Europe Champion</label>
+            </div>
+            <span class="feedback" id="fb-q21"></span>
+        </div>
+
+        <div class="question" id="div-q22">
+            22. The word "it" in the text refers to _____.
+            <div class="options">
+                <label><input type="radio" name="q22" value="A"> A. Olympic history</label>
+                <label><input type="radio" name="q22" value="B"> B. Olympic colours</label>
+                <label><input type="radio" name="q22" value="C"> C. Olympic flag</label>
+                <label><input type="radio" name="q22" value="D"> D. Olympic games</label>
+            </div>
+            <span class="feedback" id="fb-q22"></span>
+        </div>
+
+        <h3 class="section-title">IV. Choose the word (A, B, C or D) that best fits the blank space in the following passage. (1.5 pts)</h3>
+        <div class="passage">
+            Japanese sumo wrestlers have a very different lifestyle to most people. Many sumo wrestlers are (23) _____ - some of them weigh around 190kilos! They also have to get up very early and (24) _____ a lot. They always eat a special (25) _____ - it's called chankonabe. They often eat six or seven (26) _____ of it in one meal! It's quite healthy because there are a lot of (27) _____ in it and there isn't much fat. They don't only eat chankonabe - they have different things such as eggs, salads and (28) _____ too.
+        </div>
+
+        <div class="question" id="div-q23">
+            23. 
+            <label><input type="radio" name="q23" value="A"> A. enormous</label>
+            <label><input type="radio" name="q23" value="B"> B. big</label>
+            <label><input type="radio" name="q23" value="C"> C. bigger</label>
+            <label><input type="radio" name="q23" value="D"> D. small</label>
+            <span class="feedback" id="fb-q23"></span>
+        </div>
+        <div class="question" id="div-q24">
+            24. 
+            <label><input type="radio" name="q24" value="A"> A. trains</label>
+            <label><input type="radio" name="q24" value="B"> B. training</label>
+            <label><input type="radio" name="q24" value="C"> C. train</label>
+            <label><input type="radio" name="q24" value="D"> D. are training</label>
+            <span class="feedback" id="fb-q24"></span>
+        </div>
+        <div class="question" id="div-q25">
+            25. 
+            <label><input type="radio" name="q25" value="A"> A. dishes</label>
+            <label><input type="radio" name="q25" value="B"> B. dish</label>
+            <label><input type="radio" name="q25" value="C"> C. Dishing</label>
+            <label><input type="radio" name="q25" value="D"> D. meal</label>
+            <span class="feedback" id="fb-q25"></span>
+        </div>
+        <div class="question" id="div-q26">
+            26. 
+            <label><input type="radio" name="q26" value="A"> A. bowl</label>
+            <label><input type="radio" name="q26" value="B"> B. fruits</label>
+            <label><input type="radio" name="q26" value="C"> C. vitamins</label>
+            <label><input type="radio" name="q26" value="D"> D. bowls</label>
+            <span class="feedback" id="fb-q26"></span>
+        </div>
+        <div class="question" id="div-q27">
+            27. 
+            <label><input type="radio" name="q27" value="A"> A. fat</label>
+            <label><input type="radio" name="q27" value="B"> B. fruits</label>
+            <label><input type="radio" name="q27" value="C"> C. vitamins</label>
+            <label><input type="radio" name="q27" value="D"> D. rice</label>
+            <span class="feedback" id="fb-q27"></span>
+        </div>
+        <div class="question" id="div-q28">
+            28. 
+            <label><input type="radio" name="q28" value="A"> A. desert</label>
+            <label><input type="radio" name="q28" value="B"> B. desserts</label>
+            <label><input type="radio" name="q28" value="C"> C. dessert</label>
+            <label><input type="radio" name="q28" value="D"> D. deserts</label>
+            <span class="feedback" id="fb-q28"></span>
+        </div>
+
+        <h3 class="section-title">V. Use the correct form of the word given in each sentence. (1.5 pts)</h3>
+        
+        <div class="question" id="div-q29">
+            29. She's the best <input type="text" id="q29"> in Australia. (swim)
+            <span class="feedback" id="fb-q29"></span>
+        </div>
+        <div class="question" id="div-q30">
+            30. Usain Bolt first <input type="text" id="q30"> in sprint races when he was a schoolboy. (competition)
+            <span class="feedback" id="fb-q30"></span>
+        </div>
+        <div class="question" id="div-q31">
+            31. Let's go and do something <input type="text" id="q31"> somewhere. (excite)
+            <span class="feedback" id="fb-q31"></span>
+        </div>
+        <div class="question" id="div-q32">
+            32. Munish took a photo of his daughter at a <input type="text" id="q32"> time every day. (differ)
+            <span class="feedback" id="fb-q32"></span>
+        </div>
+        <div class="question" id="div-q33">
+            33. He is a gold <input type="text" id="q33">. (medal)
+            <span class="feedback" id="fb-q33"></span>
+        </div>
+        <div class="question" id="div-q34">
+            34. After a long delay, the competition <input type="text" id="q34"> started. (final)
+            <span class="feedback" id="fb-q34"></span>
+        </div>
+
+        <h3 class="section-title">VI. Rearrange the groups of words in a correct order to make complete sentences. (0.5 pt)</h3>
+        
+        <div class="question" id="div-q35">
+            35. begin / did / Vietnam football Federation / When / the / ?!<br>
+            ➔ <input type="text" id="q35" class="long-input">
+            <span class="feedback" id="fb-q35"></span>
+        </div>
+        <div class="question" id="div-q36">
+            36. Brush / going to bed / before / please. / your teeth /<br>
+            ➔ <input type="text" id="q36" class="long-input">
+            <span class="feedback" id="fb-q36"></span>
+        </div>
+
+        <h3 class="section-title">VII. Rewrite each of the following sentences in another way so that it means almost the same as the sentence printed before it. (1.0 pt)</h3>
+        
+        <div class="question" id="div-q37">
+            37. It's a good idea to finish your homework before you play games.<br>
+            ➔ You <input type="text" id="q37" class="long-input">
+            <span class="feedback" id="fb-q37"></span>
+        </div>
+        <div class="question" id="div-q38">
+            38. My favorite subject is math.<br>
+            ➔ I like <input type="text" id="q38" class="long-input">
+            <span class="feedback" id="fb-q38"></span>
+        </div>
+        <div class="question" id="div-q39">
+            39. The first Olympic Games didn't have any gold medals.<br>
+            ➔ There <input type="text" id="q39" class="long-input">
+            <span class="feedback" id="fb-q39"></span>
+        </div>
+        <div class="question" id="div-q40">
+            40. Let's go swimming this weekend.<br>
+            ➔ What about <input type="text" id="q40" class="long-input">
+            <span class="feedback" id="fb-q40"></span>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="gradeTest()">Nộp Bài / Submit Test</button>
+
+        <div class="result-container" id="resultContainer">
+            <h2>Kết Quả (Your Result)</h2>
+            <div class="score" id="scoreDisplay">0 / 10</div>
+            <p>Kéo lên để xem chi tiết các câu đúng/sai.</p>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const correctAnswers = {
+        // Section I
+        q1: 'C', q2: 'D', q3: 'B', q4: 'C', q5: 'A', q6: 'C', q7: 'D', q8: 'A', q9: 'C', q10: 'B', q11: 'A', q12: 'B', q13: 'D', q14: 'C',
+        // Section II
+        q15: 'B', q16: 'D',
+        // Section III
+        q17: 'True', q18: 'True', q19: 'True', q20: 'False', q21: 'A', q22: 'C',
+        // Section IV
+        q23: 'A', q24: 'C', q25: 'B', q26: 'D', q27: 'C', q28: 'B',
+        // Section V (Text Inputs)
+        q29: ['swimmer'],
+        q30: ['competed'],
+        q31: ['exciting'],
+        q32: ['different'],
+        q33: ['medalist', 'medallist'],
+        q34: ['finally'],
+        // Section VI (Text Inputs)
+        q35: ['when did the vietnam football federation begin', 'when did the vietnam football federation begin?'],
+        q36: ['brush your teeth before going to bed, please', 'brush your teeth before going to bed please', 'brush your teeth before going to bed, please.', 'please brush your teeth before going to bed', 'please brush your teeth before going to bed.'],
+        // Section VII (Text Inputs)
+        q37: ['should finish your homework before you play games', 'should finish your homework before you play games.', 'should finish your homework before playing games'],
+        q38: ['math best', 'math best.', 'math the most', 'maths best', 'maths the most'],
+        q39: ['weren\'t any gold medals in the first olympic games', 'weren\'t any gold medals in the first olympic games.', 'were not any gold medals in the first olympic games', 'were no gold medals in the first olympic games'],
+        q40: ['swimming this weekend', 'swimming this weekend?', 'going swimming this weekend?', 'going swimming this weekend']
+    };
+
+    function cleanString(str) {
+        return str.toLowerCase().trim().replace(/\s+/g, ' ');
+    }
+
+    function gradeTest() {
+        let totalCorrect = 0;
+        const totalQuestions = 40;
+        const form = document.getElementById('englishTestForm');
+
+        // Clear previous feedback
+        document.querySelectorAll('.feedback').forEach(el => el.innerHTML = '');
+        document.querySelectorAll('input[type="text"]').forEach(el => el.style.color = 'black');
+
+        // Grade Multiple Choice (Radio)
+        for (let i = 1; i <= 28; i++) {
+            let qName = 'q' + i;
+            let selected = form.querySelector(`input[name="${qName}"]:checked`);
+            let feedbackEl = document.getElementById(`fb-${qName}`);
+            
+            if (selected) {
+                if (selected.value === correctAnswers[qName]) {
+                    totalCorrect++;
+                    feedbackEl.innerHTML = '✔ Đúng';
+                    feedbackEl.style.color = '#28a745';
+                } else {
+                    feedbackEl.innerHTML = `✘ Sai (Đáp án đúng: ${correctAnswers[qName]})`;
+                    feedbackEl.style.color = '#dc3545';
+                }
+            } else {
+                feedbackEl.innerHTML = `Chưa làm (Đáp án đúng: ${correctAnswers[qName]})`;
+                feedbackEl.style.color = '#dc3545';
+            }
+        }
+
+        // Grade Text Inputs
+        for (let i = 29; i <= 40; i++) {
+            let qName = 'q' + i;
+            let inputEl = document.getElementById(qName);
+            let userAns = cleanString(inputEl.value);
+            let feedbackEl = document.getElementById(`fb-${qName}`);
+            let possibleAnswers = correctAnswers[qName];
+            
+            // Remove ending punctuation for a fairer check
+            let checkAns = userAns.replace(/[.,?!]$/, '');
+
+            let isCorrect = possibleAnswers.some(ans => ans.replace(/[.,?!]$/, '') === checkAns);
+
+            if (userAns !== "") {
+                if (isCorrect) {
+                    totalCorrect++;
+                    feedbackEl.innerHTML = '✔ Đúng';
+                    feedbackEl.style.color = '#28a745';
+                    inputEl.style.color = '#28a745';
+                } else {
+                    feedbackEl.innerHTML = `✘ Sai (Gợi ý: ${possibleAnswers[0]})`;
+                    feedbackEl.style.color = '#dc3545';
+                    inputEl.style.color = '#dc3545';
+                }
+            } else {
+                feedbackEl.innerHTML = `Chưa làm (Gợi ý: ${possibleAnswers[0]})`;
+                feedbackEl.style.color = '#dc3545';
+            }
+        }
+
+        // Calculate final score
+        let score = (totalCorrect * 0.25).toFixed(2);
+        
+        // Display results
+        let resultDiv = document.getElementById('resultContainer');
+        let scoreDisplay = document.getElementById('scoreDisplay');
+        
+        scoreDisplay.innerHTML = `${score} / 10.00`;
+        resultDiv.style.display = 'block';
+
+        // Scroll to results
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
