@@ -3,601 +3,393 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English 6 - Mid 2nd Term Test</title>
+    <title>Ôn Tập Cuối Kì 2 - KHTN 6</title>
     <style>
+        :root {
+            --primary-color: #2e7d32;
+            --bg-color: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --correct-color: #d4edda;
+            --correct-border: #c3e6cb;
+            --wrong-color: #f8d7da;
+            --wrong-border: #f5c6cb;
+        }
+
         body {
-            font-family: 'Times New Roman', Times, serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             line-height: 1.6;
-            background-color: #f4f4f9;
-            color: #333;
+            margin: 0;
             padding: 20px;
         }
+
         .container {
-            max-width: 900px;
-            margin: auto;
-            background: #fff;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
-        .header {
+
+        h1 {
             text-align: center;
-            border-bottom: 2px solid #333;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
         }
-        .header h1 {
-            font-size: 24px;
-            margin: 5px 0;
-            text-transform: uppercase;
-        }
-        .header h2 {
-            font-size: 18px;
-            margin: 5px 0;
-            font-weight: normal;
-        }
-        h3.section-title {
-            font-size: 18px;
+
+        .info-panel {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
             font-weight: bold;
-            margin-top: 30px;
-            text-decoration: underline;
-            font-style: italic;
         }
-        .question {
+
+        .question-card {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 600;
             margin-bottom: 15px;
         }
-        .options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 5px;
-            padding-left: 20px;
-        }
-        .options label {
-            cursor: pointer;
-            min-width: 150px;
-        }
-        .passage {
-            background-color: #f9f9f9;
-            padding: 15px;
-            border-left: 4px solid #ccc;
-            margin-bottom: 20px;
-            font-style: italic;
-        }
-        input[type="text"] {
-            border: none;
-            border-bottom: 1px dashed #333;
-            outline: none;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 16px;
-            padding: 0 5px;
-            width: 250px;
-            background: transparent;
-        }
-        input[type="text"].long-input {
-            width: 400px;
-        }
-        .btn-submit {
+
+        .question-image {
+            max-width: 100%;
+            height: auto;
+            max-height: 200px;
+            margin-bottom: 15px;
+            border-radius: 4px;
             display: block;
-            width: 100%;
-            padding: 15px;
-            background-color: #28a745;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            background-color: white;
+        }
+
+        .option-label:hover {
+            background-color: #f0f0f0;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background-color: var(--primary-color);
             color: white;
             border: none;
-            font-size: 18px;
-            font-weight: bold;
+            padding: 12px 30px;
+            font-size: 1.1em;
             border-radius: 5px;
             cursor: pointer;
-            margin-top: 40px;
-            transition: background 0.3s;
+            transition: background-color 0.3s;
+            margin: 0 10px;
         }
-        .btn-submit:hover {
-            background-color: #218838;
+
+        button:hover {
+            background-color: #1b5e20;
         }
-        .result-container {
-            margin-top: 30px;
-            padding: 20px;
-            background-color: #e9ecef;
-            border-radius: 5px;
-            text-align: center;
+
+        #result-panel {
             display: none;
-        }
-        .score {
-            font-size: 32px;
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 8px;
+            font-size: 1.2em;
             font-weight: bold;
-            color: #d9534f;
         }
-        .correct { color: #28a745; font-weight: bold; }
-        .incorrect { color: #dc3545; font-weight: bold; text-decoration: line-through; }
-        .feedback { color: #d9534f; font-size: 14px; margin-left: 10px; font-style: italic;}
+
+        /* Classes for marking answers */
+        .option-label.correct {
+            background-color: var(--correct-color) !important;
+            border-color: var(--correct-border) !important;
+            font-weight: bold;
+        }
+
+        .option-label.wrong {
+            background-color: var(--wrong-color) !important;
+            border-color: var(--wrong-border) !important;
+        }
+        
+        .disabled {
+            pointer-events: none;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <div class="header">
-        <h1>60-Minute of Mid the 2nd Term Test</h1>
-        <h2>Grade 6 - School year: 2025-2026</h2>
-        <h2>Subject: English 6 (Friends Plus)</h2>
+    <h1>ÔN TẬP CUỐI KÌ 2 - KHTN 6</h1>
+    <div class="info-panel">
+        Đề thi gồm 25 câu hỏi trắc nghiệm bốc ngẫu nhiên từ ngân hàng câu hỏi.
     </div>
-
-    <form id="englishTestForm">
-        
-        <h3 class="section-title">I. Choose the word / phrase (A, B, C or D) that best fits the space in each sentence. (3.5 pts)</h3>
-        
-        <div class="question" id="div-q1">
-            1. Many sumo wrestlers are _____. Some of them weigh around 190 kilos.
-            <div class="options">
-                <label><input type="radio" name="q1" value="A"> A. small</label>
-                <label><input type="radio" name="q1" value="B"> B. blone</label>
-                <label><input type="radio" name="q1" value="C"> C. enormous</label>
-                <label><input type="radio" name="q1" value="D"> D. bald</label>
-            </div>
-            <span class="feedback" id="fb-q1"></span>
+    
+    <div id="quiz-container">
         </div>
 
-        <div class="question" id="div-q2">
-            2. My friends don't mind _____ many different food.
-            <div class="options">
-                <label><input type="radio" name="q2" value="A"> A. try</label>
-                <label><input type="radio" name="q2" value="B"> B. tries</label>
-                <label><input type="radio" name="q2" value="C"> C. to try</label>
-                <label><input type="radio" name="q2" value="D"> D. trying</label>
-            </div>
-            <span class="feedback" id="fb-q2"></span>
-        </div>
+    <div id="result-panel"></div>
 
-        <div class="question" id="div-q3">
-            3. There aren't _____ vegetables in the fridge.
-            <div class="options">
-                <label><input type="radio" name="q3" value="A"> A. some</label>
-                <label><input type="radio" name="q3" value="B"> B. any</label>
-                <label><input type="radio" name="q3" value="C"> C. a</label>
-                <label><input type="radio" name="q3" value="D"> D. an</label>
-            </div>
-            <span class="feedback" id="fb-q3"></span>
-        </div>
-
-        <div class="question" id="div-q4">
-            4. Her brother _____ to Ha Noi last week.
-            <div class="options">
-                <label><input type="radio" name="q4" value="A"> A. go</label>
-                <label><input type="radio" name="q4" value="B"> B. goes</label>
-                <label><input type="radio" name="q4" value="C"> C. went</label>
-                <label><input type="radio" name="q4" value="D"> D. gone</label>
-            </div>
-            <span class="feedback" id="fb-q4"></span>
-        </div>
-
-        <div class="question" id="div-q5">
-            5. He's one of the most successful _____.
-            <div class="options">
-                <label><input type="radio" name="q5" value="A"> A. athletes</label>
-                <label><input type="radio" name="q5" value="B"> B. athlete</label>
-                <label><input type="radio" name="q5" value="C"> C. athletic</label>
-                <label><input type="radio" name="q5" value="D"> D. athletically</label>
-            </div>
-            <span class="feedback" id="fb-q5"></span>
-        </div>
-
-        <div class="question" id="div-q6">
-            6. We prefer reading _____ watching TV.
-            <div class="options">
-                <label><input type="radio" name="q6" value="A"> A. by</label>
-                <label><input type="radio" name="q6" value="B"> B. with</label>
-                <label><input type="radio" name="q6" value="C"> C. to</label>
-                <label><input type="radio" name="q6" value="D"> D. of</label>
-            </div>
-            <span class="feedback" id="fb-q6"></span>
-        </div>
-
-        <div class="question" id="div-q7">
-            7. There _____ a great football match on TV last night.
-            <div class="options">
-                <label><input type="radio" name="q7" value="A"> A. is</label>
-                <label><input type="radio" name="q7" value="B"> B. are</label>
-                <label><input type="radio" name="q7" value="C"> C. were</label>
-                <label><input type="radio" name="q7" value="D"> D. was</label>
-            </div>
-            <span class="feedback" id="fb-q7"></span>
-        </div>
-
-        <div class="question" id="div-q8">
-            8. _____ is the name of food from Italia.
-            <div class="options">
-                <label><input type="radio" name="q8" value="A"> A. Pasta</label>
-                <label><input type="radio" name="q8" value="B"> B. Fish</label>
-                <label><input type="radio" name="q8" value="C"> C. Meat</label>
-                <label><input type="radio" name="q8" value="D"> D. Fruit</label>
-            </div>
-            <span class="feedback" id="fb-q8"></span>
-        </div>
-
-        <div class="question" id="div-q9">
-            9. "How was the match yesterday?" - "_____"
-            <div class="options">
-                <label><input type="radio" name="q9" value="A"> A. That's good news!</label>
-                <label><input type="radio" name="q9" value="B"> B. The music was really bad.</label>
-                <label><input type="radio" name="q9" value="C"> C. It was brilliant. I enjoyed it a lot.</label>
-                <label><input type="radio" name="q9" value="D"> D. I'm great, thanks.</label>
-            </div>
-            <span class="feedback" id="fb-q9"></span>
-        </div>
-
-        <div class="question" id="div-q10">
-            10. Lan: "Let's play basketball" ➔ Nam: "_____"
-            <div class="options">
-                <label><input type="radio" name="q10" value="A"> A. Not at all.</label>
-                <label><input type="radio" name="q10" value="B"> B. Good idea.</label>
-                <label><input type="radio" name="q10" value="C"> C. No problem</label>
-                <label><input type="radio" name="q10" value="D"> D. Well done</label>
-            </div>
-            <span class="feedback" id="fb-q10"></span>
-        </div>
-
-        <div class="question" id="div-q11">
-            11. Which word has the underlined part pronounced differently from that of the others?
-            <div class="options">
-                <label><input type="radio" name="q11" value="A"> A. <u>h</u>our</label>
-                <label><input type="radio" name="q11" value="B"> B. <u>h</u>ouse</label>
-                <label><input type="radio" name="q11" value="C"> C. <u>h</u>usband</label>
-                <label><input type="radio" name="q11" value="D"> D. <u>h</u>eat</label>
-            </div>
-            <span class="feedback" id="fb-q11"></span>
-        </div>
-
-        <div class="question" id="div-q12">
-            12. Which word has the underlined part pronounced differently from that of the others?
-            <div class="options">
-                <label><input type="radio" name="q12" value="A"> A. wash<u>ed</u></label>
-                <label><input type="radio" name="q12" value="B"> B. want<u>ed</u></label>
-                <label><input type="radio" name="q12" value="C"> C. book<u>ed</u></label>
-                <label><input type="radio" name="q12" value="D"> D. hop<u>ed</u></label>
-            </div>
-            <span class="feedback" id="fb-q12"></span>
-        </div>
-
-        <div class="question" id="div-q13">
-            13. Which word has a different stress pattern from that of the others?
-            <div class="options">
-                <label><input type="radio" name="q13" value="A"> A. Olympics</label>
-                <label><input type="radio" name="q13" value="B"> B. gymnastics</label>
-                <label><input type="radio" name="q13" value="C"> C. athletic</label>
-                <label><input type="radio" name="q13" value="D"> D. Vietnamese</label>
-            </div>
-            <span class="feedback" id="fb-q13"></span>
-        </div>
-
-        <div class="question" id="div-q14">
-            14. Which word has a different stress pattern from that of the others?
-            <div class="options">
-                <label><input type="radio" name="q14" value="A"> A. healthy</label>
-                <label><input type="radio" name="q14" value="B"> B. medal</label>
-                <label><input type="radio" name="q14" value="C"> C. dessert</label>
-                <label><input type="radio" name="q14" value="D"> D. wrestler</label>
-            </div>
-            <span class="feedback" id="fb-q14"></span>
-        </div>
-
-        <h3 class="section-title">II. Look at the signs. Choose the best answer (A, B, C or D) for questions 15 and 16. (0.5 pt)</h3>
-        
-        <div class="question" id="div-q15">
-            15. What does the sign (a) [Do not litter symbol] say?
-            <div class="options">
-                <label><input type="radio" name="q15" value="A"> A. Eat and drink here.</label>
-                <label><input type="radio" name="q15" value="B"> B. No littering.</label>
-                <label><input type="radio" name="q15" value="C"> C. Don't enter here.</label>
-                <label><input type="radio" name="q15" value="D"> D. No smoking.</label>
-            </div>
-            <span class="feedback" id="fb-q15"></span>
-        </div>
-
-        <div class="question" id="div-q16">
-            16. What does the sign (b) [NO FOOD IN POOL AREA symbol] say?
-            <div class="options">
-                <label><input type="radio" name="q16" value="A"> A. You can bring food to this place.</label>
-                <label><input type="radio" name="q16" value="B"> B. There is a restaurant in the pool area.</label>
-                <label><input type="radio" name="q16" value="C"> C. You can cook here.</label>
-                <label><input type="radio" name="q16" value="D"> D. You cannot bring food to this place.</label>
-            </div>
-            <span class="feedback" id="fb-q16"></span>
-        </div>
-
-        <h3 class="section-title">III. Read the following passage. Decide if the statements from 17 to 20 are True or False, and choose the correct answers (A, B, C or D) for questions 21 and 22. (1.5 pts)</h3>
-        <div class="passage">
-            The first modern Olympic Games were in Greece. There were silver medals for winners and bronze medals for second place. There weren't any gold medals. In 1916, 1940 and 1944, there weren't any games because of war. There wasn't an Olympic flag until 1920. The flag of every country in the world has got one of the five Olympic colours in <b><u>it</u></b>. Twelve-year-old swimmer Igne Sorensen from Denmark was the youngest medallist in Olympic history. Abebe Bikila from Ethiopia was the first African to win a gold medal after running a marathon without shoes.
-        </div>
-
-        <div class="question" id="div-q17">
-            17. The first modern Olympic Games were in Greece.
-            <div class="options">
-                <label><input type="radio" name="q17" value="True"> True</label>
-                <label><input type="radio" name="q17" value="False"> False</label>
-            </div>
-            <span class="feedback" id="fb-q17"></span>
-        </div>
-
-        <div class="question" id="div-q18">
-            18. There wasn't an Olympic flag before 1920.
-            <div class="options">
-                <label><input type="radio" name="q18" value="True"> True</label>
-                <label><input type="radio" name="q18" value="False"> False</label>
-            </div>
-            <span class="feedback" id="fb-q18"></span>
-        </div>
-
-        <div class="question" id="div-q19">
-            19. Twelve-year-old swimmer Igne Sorensen from Denmark was the youngest medallist in Olympic history.
-            <div class="options">
-                <label><input type="radio" name="q19" value="True"> True</label>
-                <label><input type="radio" name="q19" value="False"> False</label>
-            </div>
-            <span class="feedback" id="fb-q19"></span>
-        </div>
-
-        <div class="question" id="div-q20">
-            20. Abebe Bikila didn't win a gold medal after running a marathon without shoes.
-            <div class="options">
-                <label><input type="radio" name="q20" value="True"> True</label>
-                <label><input type="radio" name="q20" value="False"> False</label>
-            </div>
-            <span class="feedback" id="fb-q20"></span>
-        </div>
-
-        <div class="question" id="div-q21">
-            21. What is the passage mainly about?
-            <div class="options">
-                <label><input type="radio" name="q21" value="A"> A. Olympic Games events</label>
-                <label><input type="radio" name="q21" value="B"> B. SEA games events</label>
-                <label><input type="radio" name="q21" value="C"> C. World cup events</label>
-                <label><input type="radio" name="q21" value="D"> D. Europe Champion</label>
-            </div>
-            <span class="feedback" id="fb-q21"></span>
-        </div>
-
-        <div class="question" id="div-q22">
-            22. The word "it" in the text refers to _____.
-            <div class="options">
-                <label><input type="radio" name="q22" value="A"> A. Olympic history</label>
-                <label><input type="radio" name="q22" value="B"> B. Olympic colours</label>
-                <label><input type="radio" name="q22" value="C"> C. Olympic flag</label>
-                <label><input type="radio" name="q22" value="D"> D. Olympic games</label>
-            </div>
-            <span class="feedback" id="fb-q22"></span>
-        </div>
-
-        <h3 class="section-title">IV. Choose the word (A, B, C or D) that best fits the blank space in the following passage. (1.5 pts)</h3>
-        <div class="passage">
-            Japanese sumo wrestlers have a very different lifestyle to most people. Many sumo wrestlers are (23) _____ - some of them weigh around 190kilos! They also have to get up very early and (24) _____ a lot. They always eat a special (25) _____ - it's called chankonabe. They often eat six or seven (26) _____ of it in one meal! It's quite healthy because there are a lot of (27) _____ in it and there isn't much fat. They don't only eat chankonabe - they have different things such as eggs, salads and (28) _____ too.
-        </div>
-
-        <div class="question" id="div-q23">
-            23. 
-            <label><input type="radio" name="q23" value="A"> A. enormous</label>
-            <label><input type="radio" name="q23" value="B"> B. big</label>
-            <label><input type="radio" name="q23" value="C"> C. bigger</label>
-            <label><input type="radio" name="q23" value="D"> D. small</label>
-            <span class="feedback" id="fb-q23"></span>
-        </div>
-        <div class="question" id="div-q24">
-            24. 
-            <label><input type="radio" name="q24" value="A"> A. trains</label>
-            <label><input type="radio" name="q24" value="B"> B. training</label>
-            <label><input type="radio" name="q24" value="C"> C. train</label>
-            <label><input type="radio" name="q24" value="D"> D. are training</label>
-            <span class="feedback" id="fb-q24"></span>
-        </div>
-        <div class="question" id="div-q25">
-            25. 
-            <label><input type="radio" name="q25" value="A"> A. dishes</label>
-            <label><input type="radio" name="q25" value="B"> B. dish</label>
-            <label><input type="radio" name="q25" value="C"> C. Dishing</label>
-            <label><input type="radio" name="q25" value="D"> D. meal</label>
-            <span class="feedback" id="fb-q25"></span>
-        </div>
-        <div class="question" id="div-q26">
-            26. 
-            <label><input type="radio" name="q26" value="A"> A. bowl</label>
-            <label><input type="radio" name="q26" value="B"> B. fruits</label>
-            <label><input type="radio" name="q26" value="C"> C. vitamins</label>
-            <label><input type="radio" name="q26" value="D"> D. bowls</label>
-            <span class="feedback" id="fb-q26"></span>
-        </div>
-        <div class="question" id="div-q27">
-            27. 
-            <label><input type="radio" name="q27" value="A"> A. fat</label>
-            <label><input type="radio" name="q27" value="B"> B. fruits</label>
-            <label><input type="radio" name="q27" value="C"> C. vitamins</label>
-            <label><input type="radio" name="q27" value="D"> D. rice</label>
-            <span class="feedback" id="fb-q27"></span>
-        </div>
-        <div class="question" id="div-q28">
-            28. 
-            <label><input type="radio" name="q28" value="A"> A. desert</label>
-            <label><input type="radio" name="q28" value="B"> B. desserts</label>
-            <label><input type="radio" name="q28" value="C"> C. dessert</label>
-            <label><input type="radio" name="q28" value="D"> D. deserts</label>
-            <span class="feedback" id="fb-q28"></span>
-        </div>
-
-        <h3 class="section-title">V. Use the correct form of the word given in each sentence. (1.5 pts)</h3>
-        
-        <div class="question" id="div-q29">
-            29. She's the best <input type="text" id="q29"> in Australia. (swim)
-            <span class="feedback" id="fb-q29"></span>
-        </div>
-        <div class="question" id="div-q30">
-            30. Usain Bolt first <input type="text" id="q30"> in sprint races when he was a schoolboy. (competition)
-            <span class="feedback" id="fb-q30"></span>
-        </div>
-        <div class="question" id="div-q31">
-            31. Let's go and do something <input type="text" id="q31"> somewhere. (excite)
-            <span class="feedback" id="fb-q31"></span>
-        </div>
-        <div class="question" id="div-q32">
-            32. Munish took a photo of his daughter at a <input type="text" id="q32"> time every day. (differ)
-            <span class="feedback" id="fb-q32"></span>
-        </div>
-        <div class="question" id="div-q33">
-            33. He is a gold <input type="text" id="q33">. (medal)
-            <span class="feedback" id="fb-q33"></span>
-        </div>
-        <div class="question" id="div-q34">
-            34. After a long delay, the competition <input type="text" id="q34"> started. (final)
-            <span class="feedback" id="fb-q34"></span>
-        </div>
-
-        <h3 class="section-title">VI. Rearrange the groups of words in a correct order to make complete sentences. (0.5 pt)</h3>
-        
-        <div class="question" id="div-q35">
-            35. begin / did / Vietnam football Federation / When / the / ?!<br>
-            ➔ <input type="text" id="q35" class="long-input">
-            <span class="feedback" id="fb-q35"></span>
-        </div>
-        <div class="question" id="div-q36">
-            36. Brush / going to bed / before / please. / your teeth /<br>
-            ➔ <input type="text" id="q36" class="long-input">
-            <span class="feedback" id="fb-q36"></span>
-        </div>
-
-        <h3 class="section-title">VII. Rewrite each of the following sentences in another way so that it means almost the same as the sentence printed before it. (1.0 pt)</h3>
-        
-        <div class="question" id="div-q37">
-            37. It's a good idea to finish your homework before you play games.<br>
-            ➔ You <input type="text" id="q37" class="long-input">
-            <span class="feedback" id="fb-q37"></span>
-        </div>
-        <div class="question" id="div-q38">
-            38. My favorite subject is math.<br>
-            ➔ I like <input type="text" id="q38" class="long-input">
-            <span class="feedback" id="fb-q38"></span>
-        </div>
-        <div class="question" id="div-q39">
-            39. The first Olympic Games didn't have any gold medals.<br>
-            ➔ There <input type="text" id="q39" class="long-input">
-            <span class="feedback" id="fb-q39"></span>
-        </div>
-        <div class="question" id="div-q40">
-            40. Let's go swimming this weekend.<br>
-            ➔ What about <input type="text" id="q40" class="long-input">
-            <span class="feedback" id="fb-q40"></span>
-        </div>
-
-        <button type="button" class="btn-submit" onclick="gradeTest()">Nộp Bài / Submit Test</button>
-
-        <div class="result-container" id="resultContainer">
-            <h2>Kết Quả (Your Result)</h2>
-            <div class="score" id="scoreDisplay">0 / 10</div>
-            <p>Kéo lên để xem chi tiết các câu đúng/sai.</p>
-        </div>
-
-    </form>
+    <div class="btn-container">
+        <button id="btn-submit" onclick="submitQuiz()">Nộp bài</button>
+        <button id="btn-reload" onclick="generateQuiz()" style="display: none; background-color: #1976d2;">Làm đề mới</button>
+    </div>
 </div>
 
 <script>
-    const correctAnswers = {
-        // Section I
-        q1: 'C', q2: 'D', q3: 'B', q4: 'C', q5: 'A', q6: 'C', q7: 'D', q8: 'A', q9: 'C', q10: 'B', q11: 'A', q12: 'B', q13: 'D', q14: 'C',
-        // Section II
-        q15: 'B', q16: 'D',
-        // Section III
-        q17: 'True', q18: 'True', q19: 'True', q20: 'False', q21: 'A', q22: 'C',
-        // Section IV
-        q23: 'A', q24: 'C', q25: 'B', q26: 'D', q27: 'C', q28: 'B',
-        // Section V (Text Inputs)
-        q29: ['swimmer'],
-        q30: ['competed'],
-        q31: ['exciting'],
-        q32: ['different'],
-        q33: ['medalist', 'medallist'],
-        q34: ['finally'],
-        // Section VI (Text Inputs)
-        q35: ['when did the vietnam football federation begin', 'when did the vietnam football federation begin?'],
-        q36: ['brush your teeth before going to bed, please', 'brush your teeth before going to bed please', 'brush your teeth before going to bed, please.', 'please brush your teeth before going to bed', 'please brush your teeth before going to bed.'],
-        // Section VII (Text Inputs)
-        q37: ['should finish your homework before you play games', 'should finish your homework before you play games.', 'should finish your homework before playing games'],
-        q38: ['math best', 'math best.', 'math the most', 'maths best', 'maths the most'],
-        q39: ['weren\'t any gold medals in the first olympic games', 'weren\'t any gold medals in the first olympic games.', 'were not any gold medals in the first olympic games', 'were no gold medals in the first olympic games'],
-        q40: ['swimming this weekend', 'swimming this weekend?', 'going swimming this weekend?', 'going swimming this weekend']
-    };
+    // --- NGÂN HÀNG CÂU HỎI ---
+    const questionBank = [
+        // === PHẦN 1: THỰC VẬT (Bài 29) ===
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayreutuong.jpg", opts: ["Cây rêu tường - Nhóm Rêu", "Cây dương xỉ - Nhóm Dương xỉ", "Cây vạn tuế - Nhóm Hạt trần", "Cây hoa hồng - Nhóm Hạt kín"], ans: 0 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayvantue.jpg", opts: ["Cây rêu tường - Nhóm Rêu", "Cây dương xỉ - Nhóm Dương xỉ", "Cây vạn tuế - Nhóm Hạt trần", "Cây hoa hồng - Nhóm Hạt kín"], ans: 2 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caylongculi.jpg", opts: ["Cây lông Culi - Nhóm Dương xỉ", "Cây bạch quả - Nhóm Hạt trần", "Cây tùng bách - Nhóm Hạt trần", "Cây bầu - Nhóm Hạt kín"], ans: 0 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayhoahong.jpg", opts: ["Cây hoa hồng - Nhóm Hạt trần", "Cây hoa hồng - Nhóm Hạt kín", "Cây vạn tuế - Nhóm Hạt kín", "Cây tùng bách - Nhóm Rêu"], ans: 1 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caybachqua.jpg", opts: ["Cây tùng bách - Nhóm Hạt trần", "Cây bạch quả - Nhóm Hạt trần", "Cây bạch quả - Nhóm Hạt kín", "Cây bầu - Nhóm Hạt kín"], ans: 1 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayduongxi.jpg", opts: ["Cây dương xỉ - Nhóm Rêu", "Cây dương xỉ - Nhóm Dương xỉ", "Cây lông Culi - Nhóm Hạt trần", "Cây vạn tuế - Nhóm Hạt kín"], ans: 1 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caytungbach.jpg", opts: ["Cây bạch quả - Nhóm Hạt trần", "Cây tùng bách - Nhóm Hạt trần", "Cây tùng bách - Nhóm Hạt kín", "Cây vạn tuế - Nhóm Rêu"], ans: 1 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caybau.jpg", opts: ["Cây bầu - Nhóm Hạt kín", "Cây hoa hồng - Nhóm Hạt trần", "Cây bầu - Nhóm Hạt trần", "Cây lông Culi - Nhóm Dương xỉ"], ans: 0 },
+        { cat: 'thucvat', q: "Biện pháp nào sau đây KHÔNG phải là biện pháp bảo vệ rừng?", opts: ["Trồng cây gây rừng", "Khai thác gỗ bừa bãi", "Không chặt phá, đốt rừng", "Tuyên truyền mọi người bảo vệ rừng"], ans: 1 },
+        { cat: 'thucvat', q: "Tại sao cần phải tuyên truyền mọi người bảo vệ rừng?", opts: ["Để khai thác gỗ dễ dàng hơn", "Để có đất làm nương rẫy", "Để bảo vệ môi trường sống của sinh vật và con người", "Để xây dựng nhà máy công nghiệp trong rừng"], ans: 2 },
 
-    function cleanString(str) {
-        return str.toLowerCase().trim().replace(/\s+/g, ' ');
+        // === PHẦN 2: ĐỘNG VẬT (Bài 31) ===
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "echcay.jpg", opts: ["Ếch cây - Nhóm Lưỡng cư", "Ếch cây - Nhóm Bò sát", "Cá cóc - Nhóm Lưỡng cư", "Cá sấu - Nhóm Bò sát"], ans: 0 },
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "chuottui.jpg", opts: ["Chuột túi - Nhóm Thú", "Chuột túi - Nhóm Bò sát", "Chuột - Nhóm Lưỡng cư", "Chuột túi - Nhóm Động vật không xương sống"], ans: 0 },
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "chauchau.jpg", opts: ["Châu chấu - Nhóm Chân khớp", "Tôm - Nhóm Chân khớp", "Châu chấu - Nhóm Thân mềm", "Giun đất - Nhóm Giun"], ans: 0 },
+        { cat: 'dongvat', q: "Nhóm động vật có hình ảnh con Mực và Con trai sông thuộc ngành nào?", img: "muc.jpg", opts: ["Ngành Chân khớp", "Ngành Thân mềm", "Ngành Ruột khoang", "Nhóm Lưỡng cư"], ans: 1 },
+        { cat: 'dongvat', q: "Nhóm động vật CHƯA CÓ xương cột sống được gọi chung là gì?", opts: ["Động vật có xương sống", "Động vật có vú", "Động vật không xương sống", "Động vật nguyên sinh"], ans: 2 },
+        { cat: 'dongvat', q: "Động vật nào sau đây là tác nhân gây bệnh, trung gian truyền bệnh cho con người?", opts: ["Giun, chuột, muỗi", "Chuột, chim, ốc sên", "Mối, hà", "Rận chó, rận cá"], ans: 0 },
+        { cat: 'dongvat', q: "Động vật nào sau đây phá hoại mùa màng?", opts: ["Mối, hà", "Giun, muỗi", "Chuột, chim, ốc sên", "Rận chó, rận cá"], ans: 2 },
+        { cat: 'dongvat', q: "Biện pháp nào sau đây giúp phòng chống giun kí sinh ở người?", opts: ["Ăn sống, uống nước lã", "Không cần rửa tay trước khi ăn", "Ăn chín, uống sôi, tẩy giun định kì", "Để ruồi đậu vào thức ăn"], ans: 2 },
+        { cat: 'dongvat', q: "Cá mập và Cá cóc thuộc nhóm động vật có xương sống hay không có xương sống?", img: "camap.jpg", opts: ["Cả hai đều không có xương sống", "Cả hai đều có xương sống", "Cá mập có xương sống, cá cóc không có", "Cá cóc có xương sống, cá mập không có"], ans: 1 },
+        { cat: 'dongvat', q: "Con Sứa thuộc nhóm động vật nào?", img: "sua.jpg", opts: ["Thân mềm", "Chân khớp", "Ruột khoang", "Cá"], ans: 2 },
+        // === BỔ SUNG PHẦN 2: ĐỘNG VẬT (Bám sát hình ảnh còn lại) ===
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "cacoc.jpg", opts: ["Cá cóc - Nhóm Lưỡng cư", "Cá cóc - Nhóm Cá", "Cá sấu - Nhóm Bò sát", "Sứa - Nhóm Ruột khoang"], ans: 0 },
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "casau.jpg", opts: ["Cá sấu - Nhóm Cá", "Cá sấu - Nhóm Bò sát", "Ếch cây - Nhóm Lưỡng cư", "Rùa - Nhóm Bò sát"], ans: 1 },
+        { cat: 'dongvat', q: "Trong các hình ảnh sau, động vật nào thuộc nhóm Chân khớp?", img: "tom.jpg", opts: ["Con trai sông", "Giun đất", "Tôm", "Sứa"], ans: 2 },
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "giundat.jpg", opts: ["Giun đất - Nhóm Giun", "Sứa - Nhóm Ruột khoang", "Mực - Nhóm Thân mềm", "Châu chấu - Nhóm Chân khớp"], ans: 0 },
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "rua.jpg", opts: ["Rùa - Nhóm Bò sát", "Rùa - Nhóm Lưỡng cư", "Rùa - Nhóm Thú", "Rùa - Nhóm Cá"], ans: 0 },
+        { cat: 'dongvat', q: "Động vật nào trong hình dưới đây có vỏ đá vôi và thuộc ngành Thân mềm?", img: "contraisong.jpg", opts: ["Tôm", "Con trai sông", "Châu chấu", "Giun đất"], ans: 1 },
+        { cat: 'dongvat', q: "Trong các động vật sau: Tôm, Cá cóc, Cá mập, Sứa. Những con nào thuộc nhóm động vật CÓ xương cột sống?", opts: ["Tôm và Sứa", "Cá cóc và Cá mập", "Tôm và Cá mập", "Sứa và Cá cóc"], ans: 1 },
+        { cat: 'dongvat', q: "Nhóm động vật ĐÃ CÓ xương cột sống bao gồm các lớp nào?", opts: ["Ruột khoang, Giun, Thân mềm", "Chân khớp, Bò sát, Thú", "Cá, Lưỡng cư, Bò sát, Chim, Thú", "Động vật nguyên sinh, Ruột khoang"], ans: 2 },
+        { cat: 'dongvat', q: "Động vật nào sau đây là kí sinh gây bệnh cho các loài động vật khác như rận chó, rận cá?", opts: ["Động vật phá hoại công cụ", "Động vật kí sinh gây bệnh", "Động vật phá hoại mùa màng", "Động vật truyền bệnh trung gian"], ans: 1 },
+        { cat: 'dongvat', q: "Động vật nào được coi là tác nhân gây hại cho các công cụ, công trình như tàu thuyền, nhà cửa (ví dụ: mối, hà)?", opts: ["Chuột, chim", "Giun, muỗi", "Mối, hà", "Ốc sên, rận"], ans: 2 }
+
+        // === PHẦN 3: LỰC VÀ TRỌNG LƯỢNG (Bài 35, 36, 37) ===
+        { cat: 'luc', q: "Khái niệm của lực là gì?", opts: ["Lực là sự đẩy của vật này lên vật khác.", "Lực là sự kéo của vật này lên vật khác.", "Lực là khối lượng của vật.", "Lực là sự đẩy hoặc kéo của vật này lên vật khác."], ans: 3 },
+        { cat: 'luc', q: "Kí hiệu và đơn vị của Lực là gì?", opts: ["Kí hiệu: m, Đơn vị: kg", "Kí hiệu: P, Đơn vị: N", "Kí hiệu: F, Đơn vị: Newton (N)", "Kí hiệu: F, Đơn vị: kg"], ans: 2 },
+        { cat: 'luc', q: "Tác dụng của lực có thể gây ra những hiện tượng gì?", opts: ["Chỉ làm thay đổi tốc độ của vật", "Chỉ làm biến dạng vật", "Làm thay đổi tốc độ, hướng chuyển động hoặc làm biến dạng vật", "Không làm thay đổi gì cả"], ans: 2 },
+        { cat: 'luc', q: "Hành động 'Cầu thủ sút 1 quả bóng đang đứng yên' là ví dụ cho tác dụng nào của lực?", opts: ["Lực làm biến dạng vật", "Lực làm thay đổi tốc độ của vật", "Lực làm vật thay đổi hướng chuyển động", "Lực vừa làm đổi hướng vừa làm biến dạng vật"], ans: 1 },
+        { cat: 'luc', q: "Công thức tính trọng lượng của một vật là:", opts: ["P = m / 10", "P = 10.m", "m = 10.P", "P = m + 10"], ans: 1 },
+        { cat: 'luc', q: "Tính trọng lượng của một gói bột ngọt có khối lượng 500g.", opts: ["500 N", "50 N", "5 N", "0.5 N"], ans: 2 },
+        { cat: 'luc', q: "Một bao gạo có khối lượng 50kg thì có trọng lượng là bao nhiêu?", opts: ["50 N", "500 N", "5000 N", "0.5 N"], ans: 1 },
+        { cat: 'luc', q: "Một ô tô có khối lượng 2 tấn. Trọng lượng của ô tô là:", opts: ["20 N", "200 N", "2000 N", "20000 N"], ans: 3 },
+        { cat: 'luc', q: "Tính khối lượng của quả cân có trọng lượng 1N.", opts: ["1 kg", "10 kg", "0.1 kg", "100 g"], ans: 2 },
+        { cat: 'luc', q: "Cái cặp có trọng lượng 20N thì khối lượng của nó là bao nhiêu?", opts: ["2 kg", "20 kg", "0.2 kg", "200 g"], ans: 0 },
+        { cat: 'luc', q: "Hành động 'Kéo dãn 1 dây thun' thể hiện tác dụng gì của lực?", opts: ["Làm đổi hướng chuyển động", "Làm thay đổi tốc độ", "Làm biến dạng vật", "Vừa làm đổi hướng vừa biến dạng"], ans: 2 },
+
+        // === PHẦN 4: MA SÁT VÀ NĂNG LƯỢNG (Bài 40, 41) ===
+        { cat: 'masat_nangluong', q: "Lực ma sát là gì?", opts: ["Là lực hút của Trái Đất lên vật", "Là lực tiếp xúc xuất hiện ở bề mặt tiếp xúc giữa hai vật, cản trở chuyển động của vật", "Là lực đẩy vật lên trên", "Là lực giúp vật chuyển động nhanh hơn"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Hình ảnh dưới đây mô tả lực ma sát xuất hiện giữa má phanh và vành bánh xe. Đây là loại lực ma sát nào?", img: "lucmasattruot.jpg", opts: ["Lực ma sát nghỉ", "Lực ma sát lăn", "Lực ma sát trượt", "Lực hấp dẫn"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Hình ảnh dưới đây mô tả bánh xe lăn trên mặt đường. Đây là loại lực ma sát nào?", img: "lucmasatlan.jpg", opts: ["Lực ma sát nghỉ", "Lực ma sát lăn", "Lực ma sát trượt", "Lực đàn hồi"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Trường hợp nào sau đây là TÁC HẠI của lực ma sát?", opts: ["Giúp ta cầm chặt các vật", "Giúp xe dừng lại khi bóp phanh", "Làm mòn lốp xe, mòn đế giày", "Giúp ta viết được phấn lên bảng"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Để giảm lực ma sát, người ta thường dùng cách nào sau đây?", opts: ["Làm mặt đường có độ nhám vừa phải", "Tra dầu nhớt vào ổ trục, ổ bi, xích xe", "Làm rãnh, gai trên lốp xe", "Làm đế giày có rãnh"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Người đang chạy bộ, viên bi lăn trên mặt sàn mang dạng năng lượng nào?", opts: ["Thế năng hấp dẫn", "Thế năng đàn hồi", "Động năng", "Hóa năng"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Kéo dãn lò xo, dây cung bị kéo dãn mang dạng năng lượng nào?", opts: ["Động năng", "Thế năng đàn hồi", "Thế năng hấp dẫn", "Quang năng"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Pin, xăng dầu, thực phẩm mang dạng năng lượng nào?", opts: ["Hóa năng", "Điện năng", "Quang năng", "Năng lượng tái tạo"], ans: 0 },
+        { cat: 'masat_nangluong', q: "Năng lượng nào sau đây được coi là năng lượng tái tạo (vô hạn)?", opts: ["Than đá, dầu mỏ", "Khí thiên nhiên, xăng", "Mặt Trời, gió, thủy triều", "Pin, thực phẩm"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Biện pháp nào sau đây giúp sử dụng năng lượng tiết kiệm trong trường học?", opts: ["Bật quạt, bật đèn khi không có ai trong phòng", "Tận dụng ánh sáng và thông gió tự nhiên", "Sử dụng các loại bóng đèn sợi đốt tiêu thụ nhiều điện", "Không bao giờ bảo trì thiết bị điện"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Để tiết kiệm nhiên liệu trong giao thông, biện pháp nào sau đây là KHÔNG hợp lí?", opts: ["Đi bộ hoặc đi xe đạp", "Sử dụng phương tiện giao thông công cộng", "Tắt máy khi dừng đèn đỏ lâu", "Sử dụng xe cá nhân mọi lúc mọi nơi dù không cần thiết"], ans: 3 }
+        // === BỔ SUNG PHẦN 3: LỰC VÀ TRỌNG LƯỢNG (Bài 35, 36, 37) ===
+        { cat: 'luc', q: "Khi ném quả bóng cao su vào tường, quả bóng bật ra đồng thời bị biến dạng. Đây là ví dụ của lực làm gì?", opts: ["Chỉ làm biến dạng vật", "Chỉ làm thay đổi hướng chuyển động", "Vừa làm thay đổi hướng chuyển động, vừa làm biến dạng vật", "Không có tác dụng nào"], ans: 2 },
+        { cat: 'luc', q: "Một xe hàng có khối lượng 3 tạ. Trọng lượng của xe hàng đó là bao nhiêu?", opts: ["30 N", "300 N", "3000 N", "30000 N"], ans: 2 },
+        { cat: 'luc', q: "Tính khối lượng của cái hộp bút có trọng lượng 0,5N.", opts: ["50 g", "5 g", "500 g", "0.05 g"], ans: 0 },
+        { cat: 'luc', q: "Trong công thức P = 10.m, đơn vị của m phải là gì?", opts: ["Gam (g)", "Tấn", "Lạng", "Kilôgam (kg)"], ans: 3 },
+        { cat: 'luc', q: "Lực nào sau đây là lực tiếp xúc?", opts: ["Lực hút của Trái Đất lên quả táo", "Lực của tay đang kéo ngăn kéo tủ", "Lực hút giữa hai thanh nam châm", "Lực hấp dẫn"], ans: 1 },
+
+        // === BỔ SUNG PHẦN 4: MA SÁT VÀ NĂNG LƯỢNG (Bài 40, 41) ===
+        { cat: 'masat_nangluong', q: "Lực ma sát nghỉ xuất hiện khi nào?", opts: ["Khi vật trượt trên bề mặt vật khác", "Khi vật lăn trên bề mặt vật khác", "Ngăn cản sự chuyển động của vật khi nó tiếp xúc với bề mặt vật khác và có xu hướng chuyển động", "Khi vật đang rơi tự do"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Lực ma sát nghỉ giữa đế giày và sàn nhà giúp chúng ta làm gì?", opts: ["Đi bộ không bị trượt ngã", "Làm mòn đế giày", "Đi nhanh hơn", "Làm hỏng sàn nhà"], ans: 0 },
+        { cat: 'masat_nangluong', q: "Tại sao dưới đế giày, dép hoặc lốp xe thường có các rãnh, gai?", opts: ["Để trang trí cho đẹp", "Để làm giảm ma sát", "Để làm tăng ma sát giúp bám đường tốt hơn", "Để đi êm hơn"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Việc thay thế ma sát trượt bằng ma sát lăn (như lắp bánh xe dưới tủ) có tác dụng gì?", opts: ["Làm tăng lực ma sát", "Làm giảm lực ma sát giúp di chuyển dễ dàng hơn", "Không có tác dụng gì", "Làm vật nặng hơn"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Năng lượng được phân loại theo nguồn gốc vật chất gồm những dạng nào?", opts: ["Động năng và Thế năng", "Năng lượng chuyển hóa toàn phần và Năng lượng tái tạo", "Điện năng và Quang năng", "Hóa năng và Nhiệt năng"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Năng lượng sinh ra từ nhiên liệu hóa thạch như than đá, dầu mỏ là dạng năng lượng nào?", opts: ["Năng lượng tái tạo", "Năng lượng chuyển hóa toàn phần", "Năng lượng sạch", "Năng lượng vô hạn"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Thác nước chảy từ trên cao xuống mang dạng năng lượng nào?", opts: ["Thế năng hấp dẫn", "Thế năng đàn hồi", "Hóa năng", "Điện năng"], ans: 0 },
+        { cat: 'masat_nangluong', q: "Nhiên liệu là các vật liệu khi bị đốt cháy giải phóng năng lượng dưới dạng nào?", opts: ["Chỉ dạng nhiệt", "Chỉ dạng ánh sáng", "Dạng nhiệt và ánh sáng", "Dạng điện năng"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Dán khẩu hiệu, bảng nhắc tiết kiệm điện trong lớp học là biện pháp nhằm mục đích gì?", opts: ["Trang trí lớp học", "Tiết kiệm năng lượng", "Phí thời gian", "Làm đẹp bảng tin"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Lựa chọn lộ trình hợp lí khi đi đường giúp tiết kiệm gì?", opts: ["Tiết kiệm điện", "Giảm tiêu hao xăng (nhiên liệu)", "Tiết kiệm nước", "Không tiết kiệm gì"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Quan sát hình ảnh sau, lực đẩy vật di chuyển trên sàn xuất hiện loại ma sát nào?", img: "dayvatruontrensan.jpg", opts: ["Ma sát lăn", "Ma sát trượt", "Ma sát nghỉ", "Lực đàn hồi"], ans: 1 }
+    ];
+
+    let currentQuiz = [];
+
+    // Hàm lấy ngẫu nhiên n phần tử từ mảng
+    function getRandomItems(arr, n) {
+        let shuffled = arr.slice(0), i = arr.length, min = i - n, temp, index;
+        while (i-- > min) {
+            index = Math.floor((i + 1) * Math.random());
+            temp = shuffled[index];
+            shuffled[index] = shuffled[i];
+            shuffled[i] = temp;
+        }
+        return shuffled.slice(min);
     }
 
-    function gradeTest() {
-        let totalCorrect = 0;
-        const totalQuestions = 40;
-        const form = document.getElementById('englishTestForm');
-
-        // Clear previous feedback
-        document.querySelectorAll('.feedback').forEach(el => el.innerHTML = '');
-        document.querySelectorAll('input[type="text"]').forEach(el => el.style.color = 'black');
-
-        // Grade Multiple Choice (Radio)
-        for (let i = 1; i <= 28; i++) {
-            let qName = 'q' + i;
-            let selected = form.querySelector(`input[name="${qName}"]:checked`);
-            let feedbackEl = document.getElementById(`fb-${qName}`);
-            
-            if (selected) {
-                if (selected.value === correctAnswers[qName]) {
-                    totalCorrect++;
-                    feedbackEl.innerHTML = '✔ Đúng';
-                    feedbackEl.style.color = '#28a745';
-                } else {
-                    feedbackEl.innerHTML = `✘ Sai (Đáp án đúng: ${correctAnswers[qName]})`;
-                    feedbackEl.style.color = '#dc3545';
-                }
-            } else {
-                feedbackEl.innerHTML = `Chưa làm (Đáp án đúng: ${correctAnswers[qName]})`;
-                feedbackEl.style.color = '#dc3545';
-            }
+    // Hàm xáo trộn mảng
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-
-        // Grade Text Inputs
-        for (let i = 29; i <= 40; i++) {
-            let qName = 'q' + i;
-            let inputEl = document.getElementById(qName);
-            let userAns = cleanString(inputEl.value);
-            let feedbackEl = document.getElementById(`fb-${qName}`);
-            let possibleAnswers = correctAnswers[qName];
-            
-            // Remove ending punctuation for a fairer check
-            let checkAns = userAns.replace(/[.,?!]$/, '');
-
-            let isCorrect = possibleAnswers.some(ans => ans.replace(/[.,?!]$/, '') === checkAns);
-
-            if (userAns !== "") {
-                if (isCorrect) {
-                    totalCorrect++;
-                    feedbackEl.innerHTML = '✔ Đúng';
-                    feedbackEl.style.color = '#28a745';
-                    inputEl.style.color = '#28a745';
-                } else {
-                    feedbackEl.innerHTML = `✘ Sai (Gợi ý: ${possibleAnswers[0]})`;
-                    feedbackEl.style.color = '#dc3545';
-                    inputEl.style.color = '#dc3545';
-                }
-            } else {
-                feedbackEl.innerHTML = `Chưa làm (Gợi ý: ${possibleAnswers[0]})`;
-                feedbackEl.style.color = '#dc3545';
-            }
-        }
-
-        // Calculate final score
-        let score = (totalCorrect * 0.25).toFixed(2);
-        
-        // Display results
-        let resultDiv = document.getElementById('resultContainer');
-        let scoreDisplay = document.getElementById('scoreDisplay');
-        
-        scoreDisplay.innerHTML = `${score} / 10.00`;
-        resultDiv.style.display = 'block';
-
-        // Scroll to results
-        resultDiv.scrollIntoView({ behavior: 'smooth' });
+        return arr;
     }
+
+    function generateQuiz() {
+        // Cấu trúc phân bổ câu hỏi (Tổng 25 câu)
+        // Thực vật: 4 câu, Động vật: 4 câu, Lực: 8 câu, Ma sát & Năng lượng: 9 câu
+        
+        const qThucVat = questionBank.filter(q => q.cat === 'thucvat');
+        const qDongVat = questionBank.filter(q => q.cat === 'dongvat');
+        const qLuc = questionBank.filter(q => q.cat === 'luc');
+        const qMasatNangluong = questionBank.filter(q => q.cat === 'masat_nangluong');
+
+        let selectedQuestions = [
+            ...getRandomItems(qThucVat, 4),
+            ...getRandomItems(qDongVat, 4),
+            ...getRandomItems(qLuc, 8),
+            ...getRandomItems(qMasatNangluong, 9)
+        ];
+
+        // Xáo trộn 25 câu hỏi vừa chọn
+        currentQuiz = shuffleArray(selectedQuestions);
+        
+        renderQuiz();
+        
+        // Reset UI
+        document.getElementById('result-panel').style.display = 'none';
+        document.getElementById('btn-submit').style.display = 'inline-block';
+        document.getElementById('btn-reload').style.display = 'none';
+        window.scrollTo(0, 0);
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+
+        currentQuiz.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+
+            let html = `<div class="question-text">Câu ${index + 1}: ${q.q}</div>`;
+            
+            if (q.img) {
+                // Hiển thị ảnh nếu có
+                html += `<img src="${q.img}" alt="Hình ảnh câu hỏi" class="question-image" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150?text=Loi+Hinh+Anh+(${q.img})'; this.style.border='1px solid red';">`;
+            }
+
+            html += `<ul class="options-list">`;
+            
+            q.opts.forEach((opt, optIndex) => {
+                html += `
+                    <li class="option-item">
+                        <label class="option-label" id="label-q${index}-opt${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}">
+                            ${opt}
+                        </label>
+                    </li>
+                `;
+            });
+            
+            html += `</ul>`;
+            card.innerHTML = html;
+            container.appendChild(card);
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let answered = 0;
+
+        currentQuiz.forEach((q, index) => {
+            const selectedOpt = document.querySelector(`input[name="q${index}"]:checked`);
+            const labels = document.querySelectorAll(`input[name="q${index}"]`);
+            
+            // Khóa không cho chọn lại
+            labels.forEach(radio => {
+                radio.closest('.option-label').classList.add('disabled');
+            });
+
+            if (selectedOpt) {
+                answered++;
+                const selectedVal = parseInt(selectedOpt.value);
+                
+                if (selectedVal === q.ans) {
+                    score++;
+                    document.getElementById(`label-q${index}-opt${selectedVal}`).classList.add('correct');
+                } else {
+                    document.getElementById(`label-q${index}-opt${selectedVal}`).classList.add('wrong');
+                    // Hiện đáp án đúng
+                    document.getElementById(`label-q${index}-opt${q.ans}`).classList.add('correct');
+                }
+            } else {
+                // Nếu chưa chọn cũng hiện đáp án đúng
+                document.getElementById(`label-q${index}-opt${q.ans}`).classList.add('correct');
+            }
+        });
+
+        // Cảnh báo nếu chưa làm hết
+        if (answered < currentQuiz.length) {
+            alert(`Bạn mới làm ${answered}/${currentQuiz.length} câu. Các câu chưa làm đã được hiển thị đáp án đúng.`);
+        }
+
+        const resultPanel = document.getElementById('result-panel');
+        resultPanel.innerHTML = `Bạn đã đúng ${score} / ${currentQuiz.length} câu!<br>Điểm số: ${((score / currentQuiz.length) * 10).toFixed(1)} điểm`;
+        resultPanel.style.display = 'block';
+
+        // Đổi nút
+        document.getElementById('btn-submit').style.display = 'none';
+        document.getElementById('btn-reload').style.display = 'inline-block';
+        
+        // Cuộn xuống kết quả
+        resultPanel.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Khởi tạo đề khi tải trang
+    window.onload = generateQuiz;
 </script>
 
 </body>
