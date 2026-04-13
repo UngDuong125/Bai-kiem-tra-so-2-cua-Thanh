@@ -3,419 +3,399 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hệ Thống Ôn Tập GDCD - Thùy Dương</title>
+    <title>Ôn Tập Cuối Kì 2 - KHTN 6</title>
     <style>
         :root {
-            --bg-color: #eaf4fb;
-            --card-bg: #f7fbff;
-            --primary-blue: #3f86c8; /* Soft blue */
-            --accent-blue: #7fc1f8; /* Accent sky blue */
-            --text-main: #1f3d5b;
-            --text-muted: #566f86;
-            --correct: #2e7d32;
-            --incorrect: #c62828;
-            --border-radius: 12px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --primary-color: #2e7d32;
+            --bg-color: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --correct-color: #d4edda;
+            --correct-border: #c3e6cb;
+            --wrong-color: #f8d7da;
+            --wrong-border: #f5c6cb;
         }
 
         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-main);
+            color: var(--text-color);
             line-height: 1.6;
+            margin: 0;
             padding: 20px;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 30px;
             background: var(--card-bg);
-            border-radius: var(--border-radius);
-            border-top: 5px solid var(--primary-blue);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
         h1 {
-            color: var(--primary-blue);
-            font-size: 28px;
-            margin-bottom: 10px;
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
         }
 
-        p.subtitle {
-            color: var(--accent-blue);
-            font-weight: 600;
-            font-size: 16px;
-        }
-
-        .section-title {
-            color: var(--primary-blue);
-            border-left: 4px solid var(--accent-blue);
-            padding-left: 15px;
-            margin: 30px 0 20px 0;
-            font-size: 22px;
+        .info-panel {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
         }
 
         .question-card {
-            background: var(--card-bg);
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: var(--border-radius);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-            border: 1px solid #eaeaea;
-            transition: transform 0.2s ease;
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fafafa;
         }
 
-        .question-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
-        }
-
-        .question-title {
+        .question-text {
+            font-size: 1.1em;
             font-weight: 600;
             margin-bottom: 15px;
-            font-size: 16px;
         }
 
-        .options-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+        .question-image {
+            max-width: 100%;
+            height: auto;
+            max-height: 200px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
         }
 
         .option-label {
             display: flex;
             align-items: center;
-            padding: 12px 15px;
-            background: #eef7ff;
-            border: 1px solid #cfe6f9;
-            border-radius: 8px;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.2s;
+            background-color: white;
         }
 
         .option-label:hover {
-            background: #d9eefc;
-            border-color: var(--primary-blue);
+            background-color: #f0f0f0;
         }
 
-        .option-label input[type="radio"] {
-            margin-right: 12px;
-            accent-color: var(--primary-blue);
+        input[type="radio"] {
+            margin-right: 10px;
             transform: scale(1.2);
         }
 
-        .fib-input {
-            border: none;
-            border-bottom: 2px solid var(--primary-blue);
-            background: transparent;
-            padding: 5px 10px;
-            font-size: 16px;
-            color: var(--primary-blue);
-            font-weight: bold;
-            outline: none;
-            width: 150px;
+        .btn-container {
             text-align: center;
-            transition: border-color 0.3s;
-        }
-
-        .fib-input:focus {
-            border-bottom-color: var(--accent-blue);
-        }
-
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: var(--border-radius);
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
             margin-top: 30px;
-            position: sticky;
-            bottom: 20px;
-            z-index: 10;
         }
 
-        .score-display {
-            font-size: 20px;
-            font-weight: bold;
-            color: var(--primary-blue);
-        }
-
-        .btn {
-            padding: 12px 25px;
+        button {
+            background-color: var(--primary-color);
+            color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 5px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background-color 0.3s;
+            margin: 0 10px;
         }
 
-        .btn-submit {
-            background-color: var(--primary-blue);
-            color: white;
-            box-shadow: 0 4px 12px rgba(63, 134, 200, 0.28);
+        button:hover {
+            background-color: #1b5e20;
         }
 
-        .btn-submit:hover {
-            background-color: #2f6fae;
-        }
-
-        .btn-retry {
-            background-color: white;
-            color: var(--primary-blue);
-            border: 2px solid var(--primary-blue);
-        }
-
-        .btn-retry:hover {
-            background-color: var(--primary-blue);
-            color: white;
-        }
-
-        /* Result styling classes */
-        .correct-ans {
-            background-color: #e8f5e9 !important;
-            border-color: var(--correct) !important;
-            color: var(--correct);
+        #result-panel {
+            display: none;
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 8px;
+            font-size: 1.2em;
             font-weight: bold;
         }
 
-        .wrong-ans {
-            background-color: #ffebee !important;
-            border-color: var(--incorrect) !important;
-            color: var(--incorrect);
+        /* Classes for marking answers */
+        .option-label.correct {
+            background-color: var(--correct-color) !important;
+            border-color: var(--correct-border) !important;
+            font-weight: bold;
         }
 
-        .feedback {
-            margin-top: 10px;
-            font-size: 14px;
-            font-style: italic;
-            font-weight: bold;
+        .option-label.wrong {
+            background-color: var(--wrong-color) !important;
+            border-color: var(--wrong-border) !important;
         }
         
-        .feedback.success { color: var(--correct); }
-        .feedback.error { color: var(--incorrect); }
+        .disabled {
+            pointer-events: none;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <header>
-        <h1>Đề Ôn Tập Trắc Nghiệm & Điền Khuyết</h1>
-        <p class="subtitle">Môn Giáo dục công dân - Lớp 6</p>
-    </header>
-
+    <h1>ÔN TẬP CUỐI KÌ 2 - KHTN 6</h1>
+    <div class="info-panel">
+        Đề thi gồm 25 câu hỏi trắc nghiệm bốc ngẫu nhiên từ ngân hàng câu hỏi.
+    </div>
+    
     <div id="quiz-container">
         </div>
 
-    <div class="controls">
-        <div class="score-display" id="score-board">Điểm: -- / 40</div>
-        <div>
-            <button class="btn btn-retry" onclick="initQuiz()">Làm lại</button>
-            <button class="btn btn-submit" onclick="submitQuiz()" id="submit-btn">Nộp bài</button>
-        </div>
+    <div id="result-panel"></div>
+
+    <div class="btn-container">
+        <button id="btn-submit" onclick="submitQuiz()">Nộp bài</button>
+        <button id="btn-reload" onclick="generateQuiz()" style="display: none; background-color: #1976d2;">Làm đề mới</button>
     </div>
 </div>
 
 <script>
-    // Data definition
-    const originalMcqData = [
-        { q: "Theo em, thế nào là tình huống nguy hiểm?", options: ["A. Những sự kiện bất ngờ gây khó khăn trong sinh hoạt hàng ngày.", "B. Những tình huống có thể gây ra những tổn hại về thể chất và tinh thần cho con người và xã hội.", "C. Những mâu thuẫn nhỏ giữa bạn bè trong lớp.", "D. Những thay đổi của thời tiết như mưa rào, gió nhẹ."], ans: 1 },
-        { q: "Hậu quả có thể xảy ra do các tình huống nguy hiểm gây ra là gì?", options: ["A. Làm mất tình cảm giữa con người với con người.", "B. Tổn hại về sức khỏe, tinh thần, vật chất.", "C. Gây ra những buồn bực cho cá nhân và cộng đồng.", "D. Gây mất đoàn kết."], ans: 1 },
-        { q: "Ý nghĩa của việc ứng phó với các tình huống nguy hiểm xung quanh?", options: ["A. Tránh được các tình huống nguy hiểm có thể xảy ra, bảo vệ bản thân và gia đình.", "B. Để khoe khoang kỹ năng của bản thân.", "C. Không biết cách xử lí khi gặp tình huống nguy hiểm.", "D. Giúp chúng ta trở nên nổi tiếng."], ans: 0 },
-        { q: "Đâu là số điện thoại khi có sự việc nguy hiểm cần hỗ trợ y tế khẩn cấp?", options: ["A. 112", "B. 113", "C. 114", "D. 115"], ans: 3 },
-        { q: "Khi thấy bạn mình bị rơi xuống nước và đang chới với, nếu em không biết bơi chuyên nghiệp, em cần làm gì?", options: ["A. Bỏ chạy đi tìm người lớn.", "B. Đứng nhìn và khóc vì lo lắng.", "C. Nhảy xuống để kéo bạn lên.", "D. Hô hoán tìm kiếm sự giúp đỡ và ném các vật nổi cho bạn bám vào."], ans: 3 },
-        { q: "Để ứng phó với một số tình huống nguy hiểm ta cần phải?", options: ["A. Thật bình tĩnh, suy nghĩ thật kĩ, tìm kiếm sự hỗ trợ.", "B. Tìm cách chống trả lại đến cùng.", "C. Cố gắng học tập, tích cực lao động, phụ giúp cha mẹ công việc nhà.", "D. Lờ đi, mặc kệ coi như không có chuyện gì."], ans: 0 },
-        { q: "Số điện thoại khẩn cấp để gọi đội phòng cháy, chữa cháy tại Việt Nam là?", options: ["A. 112", "B. 113", "C. 114", "D. 115"], ans: 2 },
-        { q: "Theo em, thế nào là tiết kiệm?", options: ["A. Là sử dụng một cách hợp lý tiền bạc, của cải, thời gian, sức lực của mình và của người khác.", "B. Là chỉ sử dụng những gì rẻ tiền nhất để không tốn kém.", "C. Là chỉ sử dụng đồ dùng của người khác để đỡ tốn của mình.", "D. Là giữ lại tất cả tiền bạc, không dám chi tiêu cho bất cứ việc gì."], ans: 0 },
-        { q: "Đâu là nhận định sai khi nói về tiết kiệm là?", options: ["A. Chỉ những người nghèo mới phải tiết kiệm.", "B. Tiết kiệm thể hiện sự quý trọng sức lao động của bản thân.", "C. Người tiết kiệm sẽ tích lũy được nhiều tài sản.", "D. Tiết kiệm là biết sử dụng một cách hợp lý của cải, công sức."], ans: 0 },
-        { q: "Trái với với tiết kiệm là?", options: ["A. Cần cù, chăm chỉ.", "B. Xa hoa, lãng phí.", "C. Cẩu thả, hời hợt.", "D. Trung thực, thẳng thắn."], ans: 1 },
-        { q: "Trong cuộc sống chúng ta cần tiết kiệm những gì?", options: ["A. Danh dự, nhân phẩm.", "B. Tiền của, lời nói.", "C. Thời gian, vàng bạc.", "D. Công sức, tiền của, thời gian."], ans: 3 },
-        { q: "Ý nghĩa quan trọng nhất của việc sống tiết kiệm là gì?", options: ["A. Giúp chúng ta được mọi người nể vì có nhiều tiền.", "B. Giúp chúng ta quý trọng lao động của bản thân và của người khác.", "C. Giúp chúng ta giàu có nhanh chóng.", "D. Giúp chúng ta không phải làm việc vất vả trong tương lai."], ans: 1 },
-        { q: "Để rèn luyện tính tiết kiệm, học sinh cần làm gì?", options: ["A. Đợi đến khi đi làm có tiền mới bắt đầu tiết kiệm.", "B. Ăn vặt thật nhiều để có sức học bài.", "C. Chỉ thực hiện tiết kiệm khi có sự giám sát của thầy, cô và cha, mẹ.", "D. Tận dụng mặt sau của giấy thừa để làm giấy nháp."], ans: 3 },
-        { q: "Hành vi nào sau đây thể hiện sự tiết kiệm thời gian?", options: ["A. Bỏ qua các bữa ăn sáng để dành thời gian học tập.", "B. Vừa ăn cơm vừa xem điện thoại để tranh thủ giải trí.", "C. Để dồn tất cả bài tập về nhà đến cuối tuần mới làm một lần.", "D. Lập thời gian biểu khoa học và thực hiện công việc theo kế hoạch."], ans: 3 },
-        { q: "Công dân nước Cộng hoà xã hội chủ nghĩa Việt Nam là?", options: ["A. Tất cả những người có quốc tịch Việt Nam.", "B. Tất cả những người Việt Nam, dù đang sinh sống ở nước nào.", "C. Những người nước ngoài sinh sống ở Việt Nam lâu năm.", "D. Tất cả những người sinh sống trên lãnh thổ Việt Nam."], ans: 0 },
-        { q: "Yếu tố nào sau đây là căn cứ để xác định một người là công dân của một quốc gia?", options: ["A. Ngôn ngữ", "B. Quốc tịch", "C. Nơi cư trú", "D. Nghề nghiệp"], ans: 1 },
-        { q: "Hành động nào sau đây thể hiện trách nhiệm của công dân đối với Nhà nước?", options: ["A. Làm những việc mình thích mà không quan tâm đến người khác.", "B. Tuân thủ Hiến pháp và pháp luật.", "C. Yên cầu Nhà nước cung cấp mọi nhu cầu cá nhân.", "D. Tự ý thay đổi nơi cư trú."], ans: 1 },
-        { q: "Trường hợp nào không phải là công dân nước Cộng hòa xã hội chủ nghĩa Việt Nam?", options: ["A. Người không quốc tịch, sống và làm việc ở Việt Nam.", "B. Người nước ngoài đã nhập quốc tịch Việt Nam.", "C. Trẻ em sinh ra ở Việt Nam có cha mẹ là người không quốc tịch nhưng có nơi thường trú tại Việt Nam.", "D. Trẻ em sinh ra ở Việt Nam, có mẹ là người Việt Nam và cha không rõ là ai."], ans: 0 },
-        { q: "Loại giấy nào đủ chứng minh em là công dân nước Cộng hòa xã hội chủ nghĩa Việt Nam?", options: ["A. Giấy khai sinh.", "B. Giấy nhập học.", "C. Thẻ học sinh.", "D. Giấy báo điểm."], ans: 0 },
-        { q: "Theo Luật Quốc tịch Việt Nam, trẻ em sinh ra có cả cha và mẹ là công dân Việt Nam thì:", options: ["A. Đương nhiên có quốc tịch Việt Nam.", "B. Phải làm đơn xin nhập quốc tịch Việt Nam.", "C. Có quốc tịch của nước mà trẻ em đó sinh ra.", "D. Không có quốc tịch."], ans: 0 },
-        { q: "Mối quan hệ giữa công dân và Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam được thể hiện như thế nào?", options: ["A. Công dân có quyền mà không cần thực hiện nghĩa vụ.", "B. Nhà nước có quyền bắt buộc công dân làm mọi việc theo ý muốn.", "C. Công dân có các quyền và nghĩa vụ đối với Nhà nước.", "D. Công dân và Nhà nước không có mối liên hệ gì với nhau."], ans: 2 },
-        { q: "Công dân được Nhà nước bảo vệ những nội dung nào dưới đây?", options: ["A. Được làm bất cứ những gì mình thích.", "B. Tính mạng, sức khỏe, danh dự và nhân phẩm.", "C. Chỉ được bảo vệ khi ở trong nước.", "D. Được cung cấp tiền bạc để tiêu xài hàng ngày."], ans: 1 },
-        { q: "Quyền và nghĩa vụ cơ bản của công dân Việt Nam được quy định tại văn bản pháp luật nào?", options: ["A. Luật Giáo dục.", "B. Bộ Luật Dân sự.", "C. Hiến pháp.", "D. Bộ Luật Hình sự."], ans: 2 },
-        { q: "Mọi người có quyền tự do kinh doanh trong những ngành nghề mà pháp luật không cấm. Nội dung này thuộc nhóm quyền nào?", options: ["A. Nhóm quyền học tập.", "B. Nhóm quyền tự do kinh doanh.", "C. Nhóm quyền tự do ngôn luận.", "D. Nhóm quyền bình đẳng."], ans: 1 },
-        { q: "Nghĩa vụ Bảo vệ Tổ quốc Việt Nam là nghĩa vụ thiêng liêng và quyền cao quý của:", options: ["A. Lực lượng quân đội.", "B. Các cơ quan quản lí nhà nước.", "C. Mỗi công dân Việt Nam.", "D. Các cán bộ Nhà nước được nhân dân bầu ra."], ans: 2 },
-        { q: "Quyền bầu cử và ứng cử vào các cơ quan quyền lực nhà nước thuộc nhóm quyền nào sau đây?", options: ["A. Nhóm quyền kinh tế.", "B. Nhóm quyền dân sự.", "C. Nhóm quyền chính trị.", "D. Nhóm quyền văn hóa."], ans: 2 },
-        { q: "Mối quan hệ giữa quyền và nghĩa vụ của công dân được thể hiện như thế nào?", options: ["A. Quyền và nghĩa vụ tách rời nhau.", "B. Công dân có quyền mà không cần thực hiện nghĩa vụ.", "C. Quyền của công dân không tách rời nghĩa vụ của công dân.", "D. Nghĩa vụ quan trọng hơn quyền lợi."], ans: 2 },
-        { q: "Khi phát hiện hành vi xâm phạm đến lợi ích của Nhà nước, công dân có quyền gì?", options: ["A. Quyền ứng cử.", "B. Quyền tố cáo.", "C. Quyền khiếu nại.", "D. Quyền tự do ngôn luận."], ans: 1 },
-        { q: "Khi công dân từ đủ 18 tuổi, đăng ký tham gia nghĩa vụ quân sự thì đã thực hiện nghĩa vụ cơ bản nào của công dân trong Hiến pháp 2013?", options: ["A. Nghĩa vụ bảo vệ Tổ quốc.", "B. Nghĩa vụ bảo vệ môi trường.", "C. Nghĩa vụ bảo vệ trật tự.", "D. Nghĩa vụ nộp thuế đầy đủ."], ans: 0 },
-        { q: "Khi phát hiện bạn cùng bàn đọc trộm cuốn nhật ký cá nhân của mình, vậy bạn ấy vi phạm quyền nào trong Hiến pháp 2013?", options: ["A. Vi phạm quyền bất khả xâm phạm về đời sống riêng tư, bí mật cá nhân.", "B. Vi phạm quyền tự do kinh doanh.", "C. Không vi phạm quyền nào.", "D. Vi phạm quyền bình đẳng."], ans: 0 }
+    // --- NGÂN HÀNG CÂU HỎI ---
+    const questionBank = [
+        // === PHẦN 1: THỰC VẬT (Bài 29) ===
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayreutuong.jpg", opts: ["Cây rêu tường - Nhóm Rêu", "Cây dương xỉ - Nhóm Dương xỉ", "Cây vạn tuế - Nhóm Hạt trần", "Cây hoa hồng - Nhóm Hạt kín"], ans: 0 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayvantue.jpg", opts: ["Cây rêu tường - Nhóm Rêu", "Cây dương xỉ - Nhóm Dương xỉ", "Cây vạn tuế - Nhóm Hạt trần", "Cây hoa hồng - Nhóm Hạt kín"], ans: 2 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caylongculi.jpg", opts: ["Cây lông Culi - Nhóm Dương xỉ", "Cây bạch quả - Nhóm Hạt trần", "Cây tùng bách - Nhóm Hạt trần", "Cây bầu - Nhóm Hạt kín"], ans: 0 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayhoahong.jpg", opts: ["Cây hoa hồng - Nhóm Hạt trần", "Cây hoa hồng - Nhóm Hạt kín", "Cây vạn tuế - Nhóm Hạt kín", "Cây tùng bách - Nhóm Rêu"], ans: 1 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caybachqua.jpg", opts: ["Cây tùng bách - Nhóm Hạt trần", "Cây bạch quả - Nhóm Hạt trần", "Cây bạch quả - Nhóm Hạt kín", "Cây bầu - Nhóm Hạt kín"], ans: 1 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayduongxi.jpg", opts: ["Cây dương xỉ - Nhóm Rêu", "Cây dương xỉ - Nhóm Dương xỉ", "Cây lông Culi - Nhóm Hạt trần", "Cây vạn tuế - Nhóm Hạt kín"], ans: 1 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caytungbach.jpg", opts: ["Cây bạch quả - Nhóm Hạt trần", "Cây tùng bách - Nhóm Hạt trần", "Cây tùng bách - Nhóm Hạt kín", "Cây vạn tuế - Nhóm Rêu"], ans: 1 },
+        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caybau.jpg", opts: ["Cây bầu - Nhóm Hạt kín", "Cây hoa hồng - Nhóm Hạt trần", "Cây bầu - Nhóm Hạt trần", "Cây lông Culi - Nhóm Dương xỉ"], ans: 0 },
+        { cat: 'thucvat', q: "Biện pháp nào sau đây KHÔNG phải là biện pháp bảo vệ rừng?", opts: ["Trồng cây gây rừng", "Khai thác gỗ bừa bãi", "Không chặt phá, đốt rừng", "Tuyên truyền mọi người bảo vệ rừng"], ans: 1 },
+        { cat: 'thucvat', q: "Tại sao cần phải tuyên truyền mọi người bảo vệ rừng?", opts: ["Để khai thác gỗ dễ dàng hơn", "Để có đất làm nương rẫy", "Để bảo vệ môi trường sống của sinh vật và con người", "Để xây dựng nhà máy công nghiệp trong rừng"], ans: 2 },
+        { cat: 'thucvat', q: "Trong tự nhiên, thực vật có vai trò gì đối với các loài sinh vật khác?", opts: ["Cung cấp thức ăn và nơi ở, nơi sinh sản", "Làm giảm lượng mưa hàng năm", "Cung cấp khí Carbon dioxide cho sinh vật hô hấp", "Gây ra các hiện tượng xói mòn đất"], ans: 0 },
+        { cat: 'thucvat', q: "Thực vật góp phần bảo vệ môi trường bằng cách nào?", opts: ["Gây ra hạn hán và lũ lụt", "Làm tăng nhiệt độ trái đất", "Cân bằng lượng khí Oxygen và Carbon dioxide trong không khí", "Làm giảm độ ẩm không khí"], ans: 2 },
+        { cat: 'thucvat', q: "Nhóm cây nào sau đây được dùng làm lương thực, thực phẩm?", opts: ["Cây sâm, cây bạc hà", "Cây lúa, cây khoai lang, cây su hào", "Cây cà phê, cây chè", "Cây si, cây hoa đào"], ans: 1 },
+        { cat: 'thucvat', q: "Loại cây nào dưới đây thường được sử dụng làm nguyên liệu cho ngành công nghiệp?", opts: ["Cây lúa", "Cây khoai lang", "Cây cà phê", "Cây su hào"], ans: 2 },
+        { cat: 'thucvat', q: "Những loài cây như cây si, cây mai, cây đào được trồng chủ yếu với mục đích gì?", opts: ["Lấy gỗ xây nhà", "Làm thuốc chữa bệnh", "Làm cảnh", "Làm lương thực"], ans: 2 },
+
+        // === PHẦN 2: ĐỘNG VẬT (Bài 31) ===
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "echcay.jpg", opts: ["Ếch cây - Nhóm Lưỡng cư", "Ếch cây - Nhóm Bò sát", "Cá cóc - Nhóm Lưỡng cư", "Cá sấu - Nhóm Bò sát"], ans: 0 },
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "chuottui.jpg", opts: ["Chuột túi - Nhóm Thú", "Chuột túi - Nhóm Bò sát", "Chuột - Nhóm Lưỡng cư", "Chuột túi - Nhóm Động vật không xương sống"], ans: 0 },
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "chauchau.jpg", opts: ["Châu chấu - Nhóm Chân khớp", "Tôm - Nhóm Chân khớp", "Châu chấu - Nhóm Thân mềm", "Giun đất - Nhóm Giun"], ans: 0 },
+        { cat: 'dongvat', q: "Nhóm động vật có hình ảnh con Mực và Con trai sông thuộc ngành nào?", img: "muc.jpg", opts: ["Ngành Chân khớp", "Ngành Thân mềm", "Ngành Ruột khoang", "Nhóm Lưỡng cư"], ans: 1 },
+        { cat: 'dongvat', q: "Nhóm động vật CHƯA CÓ xương cột sống được gọi chung là gì?", opts: ["Động vật có xương sống", "Động vật có vú", "Động vật không xương sống", "Động vật nguyên sinh"], ans: 2 },
+        { cat: 'dongvat', q: "Động vật nào sau đây là tác nhân gây bệnh, trung gian truyền bệnh cho con người?", opts: ["Giun, chuột, muỗi", "Chuột, chim, ốc sên", "Mối, hà", "Rận chó, rận cá"], ans: 0 },
+        { cat: 'dongvat', q: "Động vật nào sau đây phá hoại mùa màng?", opts: ["Mối, hà", "Giun, muỗi", "Chuột, chim, ốc sên", "Rận chó, rận cá"], ans: 2 },
+        { cat: 'dongvat', q: "Biện pháp nào sau đây giúp phòng chống giun kí sinh ở người?", opts: ["Ăn sống, uống nước lã", "Không cần rửa tay trước khi ăn", "Ăn chín, uống sôi, tẩy giun định kì", "Để ruồi đậu vào thức ăn"], ans: 2 },
+        { cat: 'dongvat', q: "Cá mập và Cá cóc thuộc nhóm động vật có xương sống hay không có xương sống?", img: "camap.jpg", opts: ["Cả hai đều không có xương sống", "Cả hai đều có xương sống", "Cá mập có xương sống, cá cóc không có", "Cá cóc có xương sống, cá mập không có"], ans: 1 },
+        { cat: 'dongvat', q: "Con Sứa thuộc nhóm động vật nào?", img: "sua.jpg", opts: ["Thân mềm", "Chân khớp", "Ruột khoang", "Cá"], ans: 2 },
+        // === BỔ SUNG PHẦN 2: ĐỘNG VẬT (Bám sát hình ảnh còn lại) ===
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "cacoc.jpg", opts: ["Cá cóc - Nhóm Lưỡng cư", "Cá cóc - Nhóm Cá", "Cá sấu - Nhóm Bò sát", "Sứa - Nhóm Ruột khoang"], ans: 0 },
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "casau.jpg", opts: ["Cá sấu - Nhóm Cá", "Cá sấu - Nhóm Bò sát", "Ếch cây - Nhóm Lưỡng cư", "Rùa - Nhóm Bò sát"], ans: 1 },
+        { cat: 'dongvat', q: "Trong các hình ảnh sau, động vật nào thuộc nhóm Chân khớp?", img: "tom.jpg", opts: ["Con trai sông", "Giun đất", "Tôm", "Sứa"], ans: 2 },
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "giundat.jpg", opts: ["Giun đất - Nhóm Giun", "Sứa - Nhóm Ruột khoang", "Mực - Nhóm Thân mềm", "Châu chấu - Nhóm Chân khớp"], ans: 0 },
+        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "rua.jpg", opts: ["Rùa - Nhóm Bò sát", "Rùa - Nhóm Lưỡng cư", "Rùa - Nhóm Thú", "Rùa - Nhóm Cá"], ans: 0 },
+        { cat: 'dongvat', q: "Động vật nào trong hình dưới đây có vỏ đá vôi và thuộc ngành Thân mềm?", img: "contraisong.jpg", opts: ["Tôm", "Con trai sông", "Châu chấu", "Giun đất"], ans: 1 },
+        { cat: 'dongvat', q: "Trong các động vật sau: Tôm, Cá cóc, Cá mập, Sứa. Những con nào thuộc nhóm động vật CÓ xương cột sống?", opts: ["Tôm và Sứa", "Cá cóc và Cá mập", "Tôm và Cá mập", "Sứa và Cá cóc"], ans: 1 },
+        { cat: 'dongvat', q: "Nhóm động vật ĐÃ CÓ xương cột sống bao gồm các lớp nào?", opts: ["Ruột khoang, Giun, Thân mềm", "Chân khớp, Bò sát, Thú", "Cá, Lưỡng cư, Bò sát, Chim, Thú", "Động vật nguyên sinh, Ruột khoang"], ans: 2 },
+        { cat: 'dongvat', q: "Động vật nào sau đây là kí sinh gây bệnh cho các loài động vật khác như rận chó, rận cá?", opts: ["Động vật phá hoại công cụ", "Động vật kí sinh gây bệnh", "Động vật phá hoại mùa màng", "Động vật truyền bệnh trung gian"], ans: 1 },
+        { cat: 'dongvat', q: "Động vật nào được coi là tác nhân gây hại cho các công cụ, công trình như tàu thuyền, nhà cửa (ví dụ: mối, hà)?", opts: ["Chuột, chim", "Giun, muỗi", "Mối, hà", "Ốc sên, rận"], ans: 2 },
+
+        // === PHẦN 3: LỰC VÀ TRỌNG LƯỢNG (Bài 35, 36, 37) ===
+        { cat: 'luc', q: "Khái niệm của lực là gì?", opts: ["Lực là sự đẩy của vật này lên vật khác.", "Lực là sự kéo của vật này lên vật khác.", "Lực là khối lượng của vật.", "Lực là sự đẩy hoặc kéo của vật này lên vật khác."], ans: 3 },
+        { cat: 'luc', q: "Kí hiệu và đơn vị của Lực là gì?", opts: ["Kí hiệu: m, Đơn vị: kg", "Kí hiệu: P, Đơn vị: N", "Kí hiệu: F, Đơn vị: Newton (N)", "Kí hiệu: F, Đơn vị: kg"], ans: 2 },
+        { cat: 'luc', q: "Tác dụng của lực có thể gây ra những hiện tượng gì?", opts: ["Chỉ làm thay đổi tốc độ của vật", "Chỉ làm biến dạng vật", "Làm thay đổi tốc độ, hướng chuyển động hoặc làm biến dạng vật", "Không làm thay đổi gì cả"], ans: 2 },
+        { cat: 'luc', q: "Hành động 'Cầu thủ sút 1 quả bóng đang đứng yên' là ví dụ cho tác dụng nào của lực?", opts: ["Lực làm biến dạng vật", "Lực làm thay đổi tốc độ của vật", "Lực làm vật thay đổi hướng chuyển động", "Lực vừa làm đổi hướng vừa làm biến dạng vật"], ans: 1 },
+        { cat: 'luc', q: "Công thức tính trọng lượng của một vật là:", opts: ["P = m / 10", "P = 10.m", "m = 10.P", "P = m + 10"], ans: 1 },
+        { cat: 'luc', q: "Tính trọng lượng của một gói bột ngọt có khối lượng 500g.", opts: ["500 N", "50 N", "5 N", "0.5 N"], ans: 2 },
+        { cat: 'luc', q: "Một bao gạo có khối lượng 50kg thì có trọng lượng là bao nhiêu?", opts: ["50 N", "500 N", "5000 N", "0.5 N"], ans: 1 },
+        { cat: 'luc', q: "Một ô tô có khối lượng 2 tấn. Trọng lượng của ô tô là:", opts: ["20 N", "200 N", "2000 N", "20000 N"], ans: 3 },
+        { cat: 'luc', q: "Tính khối lượng của quả cân có trọng lượng 1N.", opts: ["1 kg", "10 kg", "0.1 kg", "100 g"], ans: 2 },
+        { cat: 'luc', q: "Cái cặp có trọng lượng 20N thì khối lượng của nó là bao nhiêu?", opts: ["2 kg", "20 kg", "0.2 kg", "200 g"], ans: 0 },
+        { cat: 'luc', q: "Hành động 'Kéo dãn 1 dây thun' thể hiện tác dụng gì của lực?", opts: ["Làm đổi hướng chuyển động", "Làm thay đổi tốc độ", "Làm biến dạng vật", "Vừa làm đổi hướng vừa biến dạng"], ans: 2 },
+
+        // === PHẦN 4: MA SÁT VÀ NĂNG LƯỢNG (Bài 40, 41) ===
+        { cat: 'masat_nangluong', q: "Lực ma sát là gì?", opts: ["Là lực hút của Trái Đất lên vật", "Là lực tiếp xúc xuất hiện ở bề mặt tiếp xúc giữa hai vật, cản trở chuyển động của vật", "Là lực đẩy vật lên trên", "Là lực giúp vật chuyển động nhanh hơn"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Hình ảnh dưới đây mô tả lực ma sát xuất hiện giữa má phanh và vành bánh xe. Đây là loại lực ma sát nào?", img: "lucmasattruot.jpg", opts: ["Lực ma sát nghỉ", "Lực ma sát lăn", "Lực ma sát trượt", "Lực hấp dẫn"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Hình ảnh dưới đây mô tả bánh xe lăn trên mặt đường. Đây là loại lực ma sát nào?", img: "lucmasatlan.jpg", opts: ["Lực ma sát nghỉ", "Lực ma sát lăn", "Lực ma sát trượt", "Lực đàn hồi"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Trường hợp nào sau đây là TÁC HẠI của lực ma sát?", opts: ["Giúp ta cầm chặt các vật", "Giúp xe dừng lại khi bóp phanh", "Làm mòn lốp xe, mòn đế giày", "Giúp ta viết được phấn lên bảng"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Để giảm lực ma sát, người ta thường dùng cách nào sau đây?", opts: ["Làm mặt đường có độ nhám vừa phải", "Tra dầu nhớt vào ổ trục, ổ bi, xích xe", "Làm rãnh, gai trên lốp xe", "Làm đế giày có rãnh"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Người đang chạy bộ, viên bi lăn trên mặt sàn mang dạng năng lượng nào?", opts: ["Thế năng hấp dẫn", "Thế năng đàn hồi", "Động năng", "Hóa năng"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Kéo dãn lò xo, dây cung bị kéo dãn mang dạng năng lượng nào?", opts: ["Động năng", "Thế năng đàn hồi", "Thế năng hấp dẫn", "Quang năng"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Pin, xăng dầu, thực phẩm mang dạng năng lượng nào?", opts: ["Hóa năng", "Điện năng", "Quang năng", "Năng lượng tái tạo"], ans: 0 },
+        { cat: 'masat_nangluong', q: "Năng lượng nào sau đây được coi là năng lượng tái tạo (vô hạn)?", opts: ["Than đá, dầu mỏ", "Khí thiên nhiên, xăng", "Mặt Trời, gió, thủy triều", "Pin, thực phẩm"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Biện pháp nào sau đây giúp sử dụng năng lượng tiết kiệm trong trường học?", opts: ["Bật quạt, bật đèn khi không có ai trong phòng", "Tận dụng ánh sáng và thông gió tự nhiên", "Sử dụng các loại bóng đèn sợi đốt tiêu thụ nhiều điện", "Không bao giờ bảo trì thiết bị điện"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Để tiết kiệm nhiên liệu trong giao thông, biện pháp nào sau đây là KHÔNG hợp lí?", opts: ["Đi bộ hoặc đi xe đạp", "Sử dụng phương tiện giao thông công cộng", "Tắt máy khi dừng đèn đỏ lâu", "Sử dụng xe cá nhân mọi lúc mọi nơi dù không cần thiết"], ans: 3 },
+
+        // === BỔ SUNG PHẦN 3: LỰC VÀ TRỌNG LƯỢNG (Bài 35, 36, 37) ===
+        { cat: 'luc', q: "Khi ném quả bóng cao su vào tường, quả bóng bật ra đồng thời bị biến dạng. Đây là ví dụ của lực làm gì?", opts: ["Chỉ làm biến dạng vật", "Chỉ làm thay đổi hướng chuyển động", "Vừa làm thay đổi hướng chuyển động, vừa làm biến dạng vật", "Không có tác dụng nào"], ans: 2 },
+        { cat: 'luc', q: "Một xe hàng có khối lượng 3 tạ. Trọng lượng của xe hàng đó là bao nhiêu?", opts: ["30 N", "300 N", "3000 N", "30000 N"], ans: 2 },
+        { cat: 'luc', q: "Tính khối lượng của cái hộp bút có trọng lượng 0,5N.", opts: ["50 g", "5 g", "500 g", "0.05 g"], ans: 0 },
+        { cat: 'luc', q: "Trong công thức P = 10.m, đơn vị của m phải là gì?", opts: ["Gam (g)", "Tấn", "Lạng", "Kilôgam (kg)"], ans: 3 },
+        { cat: 'luc', q: "Lực nào sau đây là lực tiếp xúc?", opts: ["Lực hút của Trái Đất lên quả táo", "Lực của tay đang kéo ngăn kéo tủ", "Lực hút giữa hai thanh nam châm", "Lực hấp dẫn"], ans: 1 },
+
+        // === BỔ SUNG PHẦN 4: MA SÁT VÀ NĂNG LƯỢNG (Bài 40, 41) ===
+        { cat: 'masat_nangluong', q: "Lực ma sát nghỉ xuất hiện khi nào?", opts: ["Khi vật trượt trên bề mặt vật khác", "Khi vật lăn trên bề mặt vật khác", "Ngăn cản sự chuyển động của vật khi nó tiếp xúc với bề mặt vật khác và có xu hướng chuyển động", "Khi vật đang rơi tự do"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Lực ma sát nghỉ giữa đế giày và sàn nhà giúp chúng ta làm gì?", opts: ["Đi bộ không bị trượt ngã", "Làm mòn đế giày", "Đi nhanh hơn", "Làm hỏng sàn nhà"], ans: 0 },
+        { cat: 'masat_nangluong', q: "Tại sao dưới đế giày, dép hoặc lốp xe thường có các rãnh, gai?", opts: ["Để trang trí cho đẹp", "Để làm giảm ma sát", "Để làm tăng ma sát giúp bám đường tốt hơn", "Để đi êm hơn"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Việc thay thế ma sát trượt bằng ma sát lăn (như lắp bánh xe dưới tủ) có tác dụng gì?", opts: ["Làm tăng lực ma sát", "Làm giảm lực ma sát giúp di chuyển dễ dàng hơn", "Không có tác dụng gì", "Làm vật nặng hơn"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Năng lượng được phân loại theo nguồn gốc vật chất gồm những dạng nào?", opts: ["Động năng và Thế năng", "Năng lượng chuyển hóa toàn phần và Năng lượng tái tạo", "Điện năng và Quang năng", "Hóa năng và Nhiệt năng"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Năng lượng sinh ra từ nhiên liệu hóa thạch như than đá, dầu mỏ là dạng năng lượng nào?", opts: ["Năng lượng tái tạo", "Năng lượng chuyển hóa toàn phần", "Năng lượng sạch", "Năng lượng vô hạn"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Thác nước chảy từ trên cao xuống mang dạng năng lượng nào?", opts: ["Thế năng hấp dẫn", "Thế năng đàn hồi", "Hóa năng", "Điện năng"], ans: 0 },
+        { cat: 'masat_nangluong', q: "Nhiên liệu là các vật liệu khi bị đốt cháy giải phóng năng lượng dưới dạng nào?", opts: ["Chỉ dạng nhiệt", "Chỉ dạng ánh sáng", "Dạng nhiệt và ánh sáng", "Dạng điện năng"], ans: 2 },
+        { cat: 'masat_nangluong', q: "Dán khẩu hiệu, bảng nhắc tiết kiệm điện trong lớp học là biện pháp nhằm mục đích gì?", opts: ["Trang trí lớp học", "Tiết kiệm năng lượng", "Phí thời gian", "Làm đẹp bảng tin"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Lựa chọn lộ trình hợp lí khi đi đường giúp tiết kiệm gì?", opts: ["Tiết kiệm điện", "Giảm tiêu hao xăng (nhiên liệu)", "Tiết kiệm nước", "Không tiết kiệm gì"], ans: 1 },
+        { cat: 'masat_nangluong', q: "Quan sát hình ảnh sau, lực đẩy vật di chuyển trên sàn xuất hiện loại ma sát nào?", img: "dayvatruontrensan.jpg", opts: ["Ma sát lăn", "Ma sát trượt", "Ma sát nghỉ", "Lực đàn hồi"], ans: 1 }
     ];
 
-    const originalFibData = [
-        { q: "Giữ bình tĩnh là yếu tố quan trọng nhất để xử lý hiệu quả mọi tình huống nguy hiểm. (Điền Đúng hoặc Sai): {input}", validAns: ["đúng", "dung", "d"], exact: "Đúng" },
-        { q: "Tình huống nguy hiểm chỉ bao gồm những sự cố do thiên nhiên gây ra như bão, lũ, động đất. (Điền Đúng hoặc Sai): {input}", validAns: ["sai", "s"], exact: "Sai" },
-        { q: "Thẻ căn cước công dân là giấy tờ duy nhất chứng minh một người là công dân Việt Nam. (Điền Đúng hoặc Sai): {input}", validAns: ["sai", "s"], exact: "Sai" },
-        { q: "Người không có quốc tịch thì không được coi là công dân của bất kỳ quốc gia nào. (Điền Đúng hoặc Sai): {input}", validAns: ["đúng", "dung", "d"], exact: "Đúng" },
-        { q: "Đâu là số điện thoại khi có sự việc nguy hiểm cần trình báo khẩn cấp đến công an: {input}", validAns: ["113"], exact: "113" },
-        { q: "Núi lửa, động đất là những tình huống nguy hiểm do {input} gây ra.", validAns: ["thiên nhiên", "thien nhien"], exact: "thiên nhiên" },
-        { q: "Xâm hại, bắt cóc là những tình huống nguy hiểm do {input} gây ra.", validAns: ["con người", "con nguoi"], exact: "con người" },
-        { q: "Quyền cơ bản của công dân là những {input} cơ bản mà người công dân được hưởng và được luật pháp bảo vệ.", validAns: ["quyền lợi", "quyen loi", "lợi ích", "loi ich"], exact: "quyền lợi" },
-        { q: "Nghĩa vụ cơ bản của công dân là yêu cầu {input} của nhà nước mà mọi công dân phải thực hiện nhằm đáp ứng lợi ích của nhà nước và xã hội.", validAns: ["bắt buộc", "bat buoc"], exact: "bắt buộc" },
-        { q: "Tuân theo Hiến pháp và pháp luật Việt Nam là {input} cơ bản của công dân Việt Nam.", validAns: ["nghĩa vụ", "nghia vu"], exact: "nghĩa vụ" }
-    ];
+    let currentQuiz = [];
 
-    let currentMcqData = [];
-    let currentFibData = [];
-
-    // Helper: Shuffle array
-    function shuffleArray(array) {
-        let newArr = [...array];
-        for (let i = newArr.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+    // Hàm lấy ngẫu nhiên n phần tử từ mảng
+    function getRandomItems(arr, n) {
+        let shuffled = arr.slice(0), i = arr.length, min = i - n, temp, index;
+        while (i-- > min) {
+            index = Math.floor((i + 1) * Math.random());
+            temp = shuffled[index];
+            shuffled[index] = shuffled[i];
+            shuffled[i] = temp;
         }
-        return newArr;
+        return shuffled.slice(min);
     }
 
-    function initQuiz() {
-        // Reset score & button
-        document.getElementById('score-board').innerText = `Điểm: -- / 40`;
-        const submitBtn = document.getElementById('submit-btn');
-        submitBtn.disabled = false;
-        submitBtn.innerText = "Nộp bài";
-        submitBtn.style.opacity = "1";
+    // Hàm xáo trộn mảng
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
 
-        // Shuffle Data
-        currentMcqData = shuffleArray(originalMcqData);
-        currentFibData = shuffleArray(originalFibData);
+    function generateQuiz() {
+        // Cấu trúc phân bổ câu hỏi (Tổng 25 câu)
+        // Thực vật: 4 câu, Động vật: 4 câu, Lực: 8 câu, Ma sát & Năng lượng: 9 câu
+        
+        const qThucVat = questionBank.filter(q => q.cat === 'thucvat');
+        const qDongVat = questionBank.filter(q => q.cat === 'dongvat');
+        const qLuc = questionBank.filter(q => q.cat === 'luc');
+        const qMasatNangluong = questionBank.filter(q => q.cat === 'masat_nangluong');
 
-        const container = document.getElementById('quiz-container');
-        let html = '';
+        let selectedQuestions = [
+            ...getRandomItems(qThucVat, 4),
+            ...getRandomItems(qDongVat, 4),
+            ...getRandomItems(qLuc, 8),
+            ...getRandomItems(qMasatNangluong, 9)
+        ];
 
-        // Render MCQ
-        html += `<h2 class="section-title">Phần 1: Trắc nghiệm (30 câu)</h2>`;
-        currentMcqData.forEach((item, index) => {
-            html += `
-                <div class="question-card" id="mcq-card-${index}">
-                    <div class="question-title">Câu ${index + 1}: ${item.q}</div>
-                    <div class="options-grid">
-                        ${item.options.map((opt, optIndex) => `
-                            <label class="option-label" id="label-mcq-${index}-${optIndex}">
-                                <input type="radio" name="mcq-${index}" value="${optIndex}">
-                                <span>${opt}</span>
-                            </label>
-                        `).join('')}
-                    </div>
-                    <div class="feedback" id="feedback-mcq-${index}"></div>
-                </div>
-            `;
-        });
-
-        // Render FIB
-        html += `<h2 class="section-title">Phần 2: Điền khuyết / Đúng Sai (10 câu)</h2>`;
-        currentFibData.forEach((item, index) => {
-            let parts = item.q.split("{input}");
-            html += `
-                <div class="question-card" id="fib-card-${index}">
-                    <div class="question-title">
-                        Câu ${index + 31}: ${parts[0]} <input type="text" class="fib-input" id="fib-${index}" autocomplete="off"> ${parts[1] || ''}
-                    </div>
-                    <div class="feedback" id="feedback-fib-${index}"></div>
-                </div>
-            `;
-        });
-
-        container.innerHTML = html;
+        // Xáo trộn 25 câu hỏi vừa chọn
+        currentQuiz = shuffleArray(selectedQuestions);
+        
+        renderQuiz();
+        
+        // Reset UI
+        document.getElementById('result-panel').style.display = 'none';
+        document.getElementById('btn-submit').style.display = 'inline-block';
+        document.getElementById('btn-reload').style.display = 'none';
         window.scrollTo(0, 0);
     }
 
-    // Process submission
-    function submitQuiz() {
-        let score = 0;
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
 
-        // Check MCQ
-        currentMcqData.forEach((item, index) => {
-            const selected = document.querySelector(`input[name="mcq-${index}"]:checked`);
-            const feedbackEl = document.getElementById(`feedback-mcq-${index}`);
+        currentQuiz.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+
+            let html = `<div class="question-text">Câu ${index + 1}: ${q.q}</div>`;
             
-            // Highlight the correct answer no matter what
-            const correctLabel = document.getElementById(`label-mcq-${index}-${item.ans}`);
-            correctLabel.classList.add('correct-ans');
-
-            if (selected) {
-                const selectedVal = parseInt(selected.value);
-                if (selectedVal === item.ans) {
-                    score++;
-                    feedbackEl.innerText = "✓ Chính xác!";
-                    feedbackEl.className = "feedback success";
-                } else {
-                    const wrongLabel = document.getElementById(`label-mcq-${index}-${selectedVal}`);
-                    wrongLabel.classList.add('wrong-ans');
-                    feedbackEl.innerText = "✗ Sai rồi!";
-                    feedbackEl.className = "feedback error";
-                }
-            } else {
-                feedbackEl.innerText = "⚠ Bạn chưa chọn đáp án!";
-                feedbackEl.className = "feedback error";
+            if (q.img) {
+                // Hiển thị ảnh nếu có
+                html += `<img src="${q.img}" alt="Hình ảnh câu hỏi" class="question-image" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150?text=Loi+Hinh+Anh+(${q.img})'; this.style.border='1px solid red';">`;
             }
-            
-            // Disable inputs
-            document.getElementsByName(`mcq-${index}`).forEach(el => el.disabled = true);
-        });
 
-        // Check FIB
-        currentFibData.forEach((item, index) => {
-            const inputEl = document.getElementById(`fib-${index}`);
-            const feedbackEl = document.getElementById(`feedback-fib-${index}`);
-            let userVal = inputEl.value.trim().toLowerCase();
+            html += `<ul class="options-list">`;
             
-            // remove vietnamese tones for easier comparison on some keywords
-            let checkVal = userVal; 
+            q.opts.forEach((opt, optIndex) => {
+                html += `
+                    <li class="option-item">
+                        <label class="option-label" id="label-q${index}-opt${optIndex}">
+                            <input type="radio" name="q${index}" value="${optIndex}">
+                            ${opt}
+                        </label>
+                    </li>
+                `;
+            });
             
-            if (item.validAns.includes(checkVal)) {
-                score++;
-                inputEl.style.borderColor = "var(--correct)";
-                inputEl.style.color = "var(--correct)";
-                feedbackEl.innerText = "✓ Chính xác!";
-                feedbackEl.className = "feedback success";
-            } else {
-                inputEl.style.borderColor = "var(--incorrect)";
-                inputEl.style.color = "var(--incorrect)";
-                feedbackEl.innerText = `✗ Sai! Đáp án đúng: "${item.exact}"`;
-                feedbackEl.className = "feedback error";
-            }
-            inputEl.disabled = true;
-        });
-
-        // Update UI
-        document.getElementById('score-board').innerText = `Điểm: ${score} / 40`;
-        const submitBtn = document.getElementById('submit-btn');
-        submitBtn.disabled = true;
-        submitBtn.innerText = "Đã nộp bài";
-        submitBtn.style.opacity = "0.6";
-
-        // Scroll gracefully to score
-        window.scrollTo({
-            top: document.body.scrollHeight,
-            behavior: 'smooth'
+            html += `</ul>`;
+            card.innerHTML = html;
+            container.appendChild(card);
         });
     }
 
-    // Initialize on load
-    window.onload = initQuiz;
+    function submitQuiz() {
+        let score = 0;
+        let answered = 0;
+
+        currentQuiz.forEach((q, index) => {
+            const selectedOpt = document.querySelector(`input[name="q${index}"]:checked`);
+            const labels = document.querySelectorAll(`input[name="q${index}"]`);
+            
+            // Khóa không cho chọn lại
+            labels.forEach(radio => {
+                radio.closest('.option-label').classList.add('disabled');
+            });
+
+            if (selectedOpt) {
+                answered++;
+                const selectedVal = parseInt(selectedOpt.value);
+                
+                if (selectedVal === q.ans) {
+                    score++;
+                    document.getElementById(`label-q${index}-opt${selectedVal}`).classList.add('correct');
+                } else {
+                    document.getElementById(`label-q${index}-opt${selectedVal}`).classList.add('wrong');
+                    // Hiện đáp án đúng
+                    document.getElementById(`label-q${index}-opt${q.ans}`).classList.add('correct');
+                }
+            } else {
+                // Nếu chưa chọn cũng hiện đáp án đúng
+                document.getElementById(`label-q${index}-opt${q.ans}`).classList.add('correct');
+            }
+        });
+
+        // Cảnh báo nếu chưa làm hết
+        if (answered < currentQuiz.length) {
+            alert(`Bạn mới làm ${answered}/${currentQuiz.length} câu. Các câu chưa làm đã được hiển thị đáp án đúng.`);
+        }
+
+        const resultPanel = document.getElementById('result-panel');
+        resultPanel.innerHTML = `Bạn đã đúng ${score} / ${currentQuiz.length} câu!<br>Điểm số: ${((score / currentQuiz.length) * 10).toFixed(1)} điểm`;
+        resultPanel.style.display = 'block';
+
+        // Đổi nút
+        document.getElementById('btn-submit').style.display = 'none';
+        document.getElementById('btn-reload').style.display = 'inline-block';
+        
+        // Cuộn xuống kết quả
+        resultPanel.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Khởi tạo đề khi tải trang
+    window.onload = generateQuiz;
 </script>
 
 </body>
