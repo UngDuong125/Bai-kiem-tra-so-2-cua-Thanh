@@ -3,399 +3,462 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn Tập Cuối Kì 2 - KHTN 6</title>
+    <title>Ôn tập Lịch sử - Địa lí 6</title>
     <style>
         :root {
-            --primary-color: #2e7d32;
-            --bg-color: #f5f7fa;
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
             --card-bg: #ffffff;
-            --text-color: #333333;
-            --correct-color: #d4edda;
-            --correct-border: #c3e6cb;
-            --wrong-color: #f8d7da;
-            --wrong-border: #f5c6cb;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --success-color: #16a34a;
+            --success-bg: #dcfce7;
+            --error-color: #dc2626;
+            --error-bg: #fee2e2;
+            --border-color: #e2e8f0;
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-color);
+            color: var(--text-main);
             line-height: 1.6;
             margin: 0;
             padding: 20px;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             background: var(--card-bg);
             padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
 
         h1 {
             text-align: center;
             color: var(--primary-color);
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
         }
 
-        .info-panel {
-            background-color: #e8f5e9;
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            text-align: center;
-            font-weight: bold;
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #e0f2fe;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
         }
 
         .question-card {
-            margin-bottom: 25px;
-            padding: 20px;
-            border: 1px solid #e0e0e0;
+            border: 1px solid var(--border-color);
             border-radius: 8px;
-            background-color: #fafafa;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
 
         .question-text {
-            font-size: 1.1em;
             font-weight: 600;
             margin-bottom: 15px;
         }
 
-        .question-image {
-            max-width: 100%;
-            height: auto;
-            max-height: 200px;
-            margin-bottom: 15px;
-            border-radius: 4px;
-            display: block;
+        .passage-text {
+            background-color: #f1f5f9;
+            padding: 15px;
+            border-radius: 6px;
+            font-style: italic;
+            margin-bottom: 20px;
+            border-left: 3px solid #94a3b8;
         }
 
-        .options-list {
-            list-style-type: none;
-            padding: 0;
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
         }
 
-        .option-item {
-            margin-bottom: 10px;
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
         }
 
         .option-label {
             display: flex;
-            align-items: center;
-            padding: 10px 15px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+            align-items: flex-start;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
             cursor: pointer;
             transition: background-color 0.2s;
-            background-color: white;
         }
 
         .option-label:hover {
-            background-color: #f0f0f0;
+            background-color: #f8fafc;
         }
 
-        input[type="radio"] {
+        .option-label input[type="radio"] {
+            margin-top: 4px;
             margin-right: 10px;
-            transform: scale(1.2);
         }
 
-        .btn-container {
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .tf-table th, .tf-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        .tf-table th {
+            background-color: #f8fafc;
+        }
+
+        .tf-table .center {
             text-align: center;
-            margin-top: 30px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
         }
 
         button {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
             padding: 12px 30px;
-            font-size: 1.1em;
-            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
             cursor: pointer;
-            transition: background-color 0.3s;
-            margin: 0 10px;
+            transition: background-color 0.2s;
         }
 
         button:hover {
-            background-color: #1b5e20;
+            background-color: var(--primary-hover);
         }
 
-        #result-panel {
+        #btn-retry {
+            background-color: var(--text-muted);
             display: none;
-            margin-top: 30px;
+        }
+
+        #btn-retry:hover {
+            background-color: #475569;
+        }
+
+        .result-container {
+            display: none;
             text-align: center;
             padding: 20px;
-            background-color: #fff3cd;
-            border: 1px solid #ffeeba;
+            margin-top: 30px;
+            background-color: #f0fdf4;
+            border: 2px solid var(--success-color);
             border-radius: 8px;
-            font-size: 1.2em;
-            font-weight: bold;
         }
 
-        /* Classes for marking answers */
-        .option-label.correct {
-            background-color: var(--correct-color) !important;
-            border-color: var(--correct-border) !important;
+        .result-score {
+            font-size: 1.5rem;
             font-weight: bold;
+            color: var(--success-color);
         }
 
-        .option-label.wrong {
-            background-color: var(--wrong-color) !important;
-            border-color: var(--wrong-border) !important;
+        /* Classes for marking correct/incorrect answers */
+        .correct-answer {
+            background-color: var(--success-bg) !important;
+            border-color: var(--success-color) !important;
+            color: #14532d;
         }
         
-        .disabled {
-            pointer-events: none;
+        .incorrect-answer {
+            background-color: var(--error-bg) !important;
+            border-color: var(--error-color) !important;
+            color: #7f1d1d;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>ÔN TẬP CUỐI KÌ 2 - KHTN 6</h1>
-    <div class="info-panel">
-        Đề thi gồm 25 câu hỏi trắc nghiệm bốc ngẫu nhiên từ ngân hàng câu hỏi.
-    </div>
+    <h1>GỢI Ý ÔN TẬP KIỂM TRA CUỐI KÌ 2 - MÔN LỊCH SỬ ĐỊA LÍ 6</h1>
     
     <div id="quiz-container">
         </div>
 
-    <div id="result-panel"></div>
+    <div class="result-container" id="result-container">
+        <h2>Kết quả làm bài</h2>
+        <p class="result-score" id="result-text"></p>
+        <p>Vui lòng xem lại các câu trả lời bên trên. Đáp án đúng được tô màu <b>Xanh lá</b>, đáp án sai tô màu <b>Đỏ</b>.</p>
+    </div>
 
-    <div class="btn-container">
+    <div class="action-buttons">
         <button id="btn-submit" onclick="submitQuiz()">Nộp bài</button>
-        <button id="btn-reload" onclick="generateQuiz()" style="display: none; background-color: #1976d2;">Làm đề mới</button>
+        <button id="btn-retry" onclick="initQuiz()">Làm lại bài (Đề mới)</button>
     </div>
 </div>
 
 <script>
-    // --- NGÂN HÀNG CÂU HỎI ---
-    const questionBank = [
-        // === PHẦN 1: THỰC VẬT (Bài 29) ===
-        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayreutuong.jpg", opts: ["Cây rêu tường - Nhóm Rêu", "Cây dương xỉ - Nhóm Dương xỉ", "Cây vạn tuế - Nhóm Hạt trần", "Cây hoa hồng - Nhóm Hạt kín"], ans: 0 },
-        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayvantue.jpg", opts: ["Cây rêu tường - Nhóm Rêu", "Cây dương xỉ - Nhóm Dương xỉ", "Cây vạn tuế - Nhóm Hạt trần", "Cây hoa hồng - Nhóm Hạt kín"], ans: 2 },
-        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caylongculi.jpg", opts: ["Cây lông Culi - Nhóm Dương xỉ", "Cây bạch quả - Nhóm Hạt trần", "Cây tùng bách - Nhóm Hạt trần", "Cây bầu - Nhóm Hạt kín"], ans: 0 },
-        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayhoahong.jpg", opts: ["Cây hoa hồng - Nhóm Hạt trần", "Cây hoa hồng - Nhóm Hạt kín", "Cây vạn tuế - Nhóm Hạt kín", "Cây tùng bách - Nhóm Rêu"], ans: 1 },
-        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caybachqua.jpg", opts: ["Cây tùng bách - Nhóm Hạt trần", "Cây bạch quả - Nhóm Hạt trần", "Cây bạch quả - Nhóm Hạt kín", "Cây bầu - Nhóm Hạt kín"], ans: 1 },
-        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "cayduongxi.jpg", opts: ["Cây dương xỉ - Nhóm Rêu", "Cây dương xỉ - Nhóm Dương xỉ", "Cây lông Culi - Nhóm Hạt trần", "Cây vạn tuế - Nhóm Hạt kín"], ans: 1 },
-        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caytungbach.jpg", opts: ["Cây bạch quả - Nhóm Hạt trần", "Cây tùng bách - Nhóm Hạt trần", "Cây tùng bách - Nhóm Hạt kín", "Cây vạn tuế - Nhóm Rêu"], ans: 1 },
-        { cat: 'thucvat', q: "Quan sát hình ảnh sau, đây là cây gì và thuộc nhóm thực vật nào?", img: "caybau.jpg", opts: ["Cây bầu - Nhóm Hạt kín", "Cây hoa hồng - Nhóm Hạt trần", "Cây bầu - Nhóm Hạt trần", "Cây lông Culi - Nhóm Dương xỉ"], ans: 0 },
-        { cat: 'thucvat', q: "Biện pháp nào sau đây KHÔNG phải là biện pháp bảo vệ rừng?", opts: ["Trồng cây gây rừng", "Khai thác gỗ bừa bãi", "Không chặt phá, đốt rừng", "Tuyên truyền mọi người bảo vệ rừng"], ans: 1 },
-        { cat: 'thucvat', q: "Tại sao cần phải tuyên truyền mọi người bảo vệ rừng?", opts: ["Để khai thác gỗ dễ dàng hơn", "Để có đất làm nương rẫy", "Để bảo vệ môi trường sống của sinh vật và con người", "Để xây dựng nhà máy công nghiệp trong rừng"], ans: 2 },
-        { cat: 'thucvat', q: "Trong tự nhiên, thực vật có vai trò gì đối với các loài sinh vật khác?", opts: ["Cung cấp thức ăn và nơi ở, nơi sinh sản", "Làm giảm lượng mưa hàng năm", "Cung cấp khí Carbon dioxide cho sinh vật hô hấp", "Gây ra các hiện tượng xói mòn đất"], ans: 0 },
-        { cat: 'thucvat', q: "Thực vật góp phần bảo vệ môi trường bằng cách nào?", opts: ["Gây ra hạn hán và lũ lụt", "Làm tăng nhiệt độ trái đất", "Cân bằng lượng khí Oxygen và Carbon dioxide trong không khí", "Làm giảm độ ẩm không khí"], ans: 2 },
-        { cat: 'thucvat', q: "Nhóm cây nào sau đây được dùng làm lương thực, thực phẩm?", opts: ["Cây sâm, cây bạc hà", "Cây lúa, cây khoai lang, cây su hào", "Cây cà phê, cây chè", "Cây si, cây hoa đào"], ans: 1 },
-        { cat: 'thucvat', q: "Loại cây nào dưới đây thường được sử dụng làm nguyên liệu cho ngành công nghiệp?", opts: ["Cây lúa", "Cây khoai lang", "Cây cà phê", "Cây su hào"], ans: 2 },
-        { cat: 'thucvat', q: "Những loài cây như cây si, cây mai, cây đào được trồng chủ yếu với mục đích gì?", opts: ["Lấy gỗ xây nhà", "Làm thuốc chữa bệnh", "Làm cảnh", "Làm lương thực"], ans: 2 },
+    // --- NGÂN HÀNG DỮ LIỆU ---
 
-        // === PHẦN 2: ĐỘNG VẬT (Bài 31) ===
-        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "echcay.jpg", opts: ["Ếch cây - Nhóm Lưỡng cư", "Ếch cây - Nhóm Bò sát", "Cá cóc - Nhóm Lưỡng cư", "Cá sấu - Nhóm Bò sát"], ans: 0 },
-        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "chuottui.jpg", opts: ["Chuột túi - Nhóm Thú", "Chuột túi - Nhóm Bò sát", "Chuột - Nhóm Lưỡng cư", "Chuột túi - Nhóm Động vật không xương sống"], ans: 0 },
-        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "chauchau.jpg", opts: ["Châu chấu - Nhóm Chân khớp", "Tôm - Nhóm Chân khớp", "Châu chấu - Nhóm Thân mềm", "Giun đất - Nhóm Giun"], ans: 0 },
-        { cat: 'dongvat', q: "Nhóm động vật có hình ảnh con Mực và Con trai sông thuộc ngành nào?", img: "muc.jpg", opts: ["Ngành Chân khớp", "Ngành Thân mềm", "Ngành Ruột khoang", "Nhóm Lưỡng cư"], ans: 1 },
-        { cat: 'dongvat', q: "Nhóm động vật CHƯA CÓ xương cột sống được gọi chung là gì?", opts: ["Động vật có xương sống", "Động vật có vú", "Động vật không xương sống", "Động vật nguyên sinh"], ans: 2 },
-        { cat: 'dongvat', q: "Động vật nào sau đây là tác nhân gây bệnh, trung gian truyền bệnh cho con người?", opts: ["Giun, chuột, muỗi", "Chuột, chim, ốc sên", "Mối, hà", "Rận chó, rận cá"], ans: 0 },
-        { cat: 'dongvat', q: "Động vật nào sau đây phá hoại mùa màng?", opts: ["Mối, hà", "Giun, muỗi", "Chuột, chim, ốc sên", "Rận chó, rận cá"], ans: 2 },
-        { cat: 'dongvat', q: "Biện pháp nào sau đây giúp phòng chống giun kí sinh ở người?", opts: ["Ăn sống, uống nước lã", "Không cần rửa tay trước khi ăn", "Ăn chín, uống sôi, tẩy giun định kì", "Để ruồi đậu vào thức ăn"], ans: 2 },
-        { cat: 'dongvat', q: "Cá mập và Cá cóc thuộc nhóm động vật có xương sống hay không có xương sống?", img: "camap.jpg", opts: ["Cả hai đều không có xương sống", "Cả hai đều có xương sống", "Cá mập có xương sống, cá cóc không có", "Cá cóc có xương sống, cá mập không có"], ans: 1 },
-        { cat: 'dongvat', q: "Con Sứa thuộc nhóm động vật nào?", img: "sua.jpg", opts: ["Thân mềm", "Chân khớp", "Ruột khoang", "Cá"], ans: 2 },
-        // === BỔ SUNG PHẦN 2: ĐỘNG VẬT (Bám sát hình ảnh còn lại) ===
-        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "cacoc.jpg", opts: ["Cá cóc - Nhóm Lưỡng cư", "Cá cóc - Nhóm Cá", "Cá sấu - Nhóm Bò sát", "Sứa - Nhóm Ruột khoang"], ans: 0 },
-        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "casau.jpg", opts: ["Cá sấu - Nhóm Cá", "Cá sấu - Nhóm Bò sát", "Ếch cây - Nhóm Lưỡng cư", "Rùa - Nhóm Bò sát"], ans: 1 },
-        { cat: 'dongvat', q: "Trong các hình ảnh sau, động vật nào thuộc nhóm Chân khớp?", img: "tom.jpg", opts: ["Con trai sông", "Giun đất", "Tôm", "Sứa"], ans: 2 },
-        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "giundat.jpg", opts: ["Giun đất - Nhóm Giun", "Sứa - Nhóm Ruột khoang", "Mực - Nhóm Thân mềm", "Châu chấu - Nhóm Chân khớp"], ans: 0 },
-        { cat: 'dongvat', q: "Quan sát hình ảnh sau, đây là con gì và thuộc nhóm động vật nào?", img: "rua.jpg", opts: ["Rùa - Nhóm Bò sát", "Rùa - Nhóm Lưỡng cư", "Rùa - Nhóm Thú", "Rùa - Nhóm Cá"], ans: 0 },
-        { cat: 'dongvat', q: "Động vật nào trong hình dưới đây có vỏ đá vôi và thuộc ngành Thân mềm?", img: "contraisong.jpg", opts: ["Tôm", "Con trai sông", "Châu chấu", "Giun đất"], ans: 1 },
-        { cat: 'dongvat', q: "Trong các động vật sau: Tôm, Cá cóc, Cá mập, Sứa. Những con nào thuộc nhóm động vật CÓ xương cột sống?", opts: ["Tôm và Sứa", "Cá cóc và Cá mập", "Tôm và Cá mập", "Sứa và Cá cóc"], ans: 1 },
-        { cat: 'dongvat', q: "Nhóm động vật ĐÃ CÓ xương cột sống bao gồm các lớp nào?", opts: ["Ruột khoang, Giun, Thân mềm", "Chân khớp, Bò sát, Thú", "Cá, Lưỡng cư, Bò sát, Chim, Thú", "Động vật nguyên sinh, Ruột khoang"], ans: 2 },
-        { cat: 'dongvat', q: "Động vật nào sau đây là kí sinh gây bệnh cho các loài động vật khác như rận chó, rận cá?", opts: ["Động vật phá hoại công cụ", "Động vật kí sinh gây bệnh", "Động vật phá hoại mùa màng", "Động vật truyền bệnh trung gian"], ans: 1 },
-        { cat: 'dongvat', q: "Động vật nào được coi là tác nhân gây hại cho các công cụ, công trình như tàu thuyền, nhà cửa (ví dụ: mối, hà)?", opts: ["Chuột, chim", "Giun, muỗi", "Mối, hà", "Ốc sên, rận"], ans: 2 },
-
-        // === PHẦN 3: LỰC VÀ TRỌNG LƯỢNG (Bài 35, 36, 37) ===
-        { cat: 'luc', q: "Khái niệm của lực là gì?", opts: ["Lực là sự đẩy của vật này lên vật khác.", "Lực là sự kéo của vật này lên vật khác.", "Lực là khối lượng của vật.", "Lực là sự đẩy hoặc kéo của vật này lên vật khác."], ans: 3 },
-        { cat: 'luc', q: "Kí hiệu và đơn vị của Lực là gì?", opts: ["Kí hiệu: m, Đơn vị: kg", "Kí hiệu: P, Đơn vị: N", "Kí hiệu: F, Đơn vị: Newton (N)", "Kí hiệu: F, Đơn vị: kg"], ans: 2 },
-        { cat: 'luc', q: "Tác dụng của lực có thể gây ra những hiện tượng gì?", opts: ["Chỉ làm thay đổi tốc độ của vật", "Chỉ làm biến dạng vật", "Làm thay đổi tốc độ, hướng chuyển động hoặc làm biến dạng vật", "Không làm thay đổi gì cả"], ans: 2 },
-        { cat: 'luc', q: "Hành động 'Cầu thủ sút 1 quả bóng đang đứng yên' là ví dụ cho tác dụng nào của lực?", opts: ["Lực làm biến dạng vật", "Lực làm thay đổi tốc độ của vật", "Lực làm vật thay đổi hướng chuyển động", "Lực vừa làm đổi hướng vừa làm biến dạng vật"], ans: 1 },
-        { cat: 'luc', q: "Công thức tính trọng lượng của một vật là:", opts: ["P = m / 10", "P = 10.m", "m = 10.P", "P = m + 10"], ans: 1 },
-        { cat: 'luc', q: "Tính trọng lượng của một gói bột ngọt có khối lượng 500g.", opts: ["500 N", "50 N", "5 N", "0.5 N"], ans: 2 },
-        { cat: 'luc', q: "Một bao gạo có khối lượng 50kg thì có trọng lượng là bao nhiêu?", opts: ["50 N", "500 N", "5000 N", "0.5 N"], ans: 1 },
-        { cat: 'luc', q: "Một ô tô có khối lượng 2 tấn. Trọng lượng của ô tô là:", opts: ["20 N", "200 N", "2000 N", "20000 N"], ans: 3 },
-        { cat: 'luc', q: "Tính khối lượng của quả cân có trọng lượng 1N.", opts: ["1 kg", "10 kg", "0.1 kg", "100 g"], ans: 2 },
-        { cat: 'luc', q: "Cái cặp có trọng lượng 20N thì khối lượng của nó là bao nhiêu?", opts: ["2 kg", "20 kg", "0.2 kg", "200 g"], ans: 0 },
-        { cat: 'luc', q: "Hành động 'Kéo dãn 1 dây thun' thể hiện tác dụng gì của lực?", opts: ["Làm đổi hướng chuyển động", "Làm thay đổi tốc độ", "Làm biến dạng vật", "Vừa làm đổi hướng vừa biến dạng"], ans: 2 },
-
-        // === PHẦN 4: MA SÁT VÀ NĂNG LƯỢNG (Bài 40, 41) ===
-        { cat: 'masat_nangluong', q: "Lực ma sát là gì?", opts: ["Là lực hút của Trái Đất lên vật", "Là lực tiếp xúc xuất hiện ở bề mặt tiếp xúc giữa hai vật, cản trở chuyển động của vật", "Là lực đẩy vật lên trên", "Là lực giúp vật chuyển động nhanh hơn"], ans: 1 },
-        { cat: 'masat_nangluong', q: "Hình ảnh dưới đây mô tả lực ma sát xuất hiện giữa má phanh và vành bánh xe. Đây là loại lực ma sát nào?", img: "lucmasattruot.jpg", opts: ["Lực ma sát nghỉ", "Lực ma sát lăn", "Lực ma sát trượt", "Lực hấp dẫn"], ans: 2 },
-        { cat: 'masat_nangluong', q: "Hình ảnh dưới đây mô tả bánh xe lăn trên mặt đường. Đây là loại lực ma sát nào?", img: "lucmasatlan.jpg", opts: ["Lực ma sát nghỉ", "Lực ma sát lăn", "Lực ma sát trượt", "Lực đàn hồi"], ans: 1 },
-        { cat: 'masat_nangluong', q: "Trường hợp nào sau đây là TÁC HẠI của lực ma sát?", opts: ["Giúp ta cầm chặt các vật", "Giúp xe dừng lại khi bóp phanh", "Làm mòn lốp xe, mòn đế giày", "Giúp ta viết được phấn lên bảng"], ans: 2 },
-        { cat: 'masat_nangluong', q: "Để giảm lực ma sát, người ta thường dùng cách nào sau đây?", opts: ["Làm mặt đường có độ nhám vừa phải", "Tra dầu nhớt vào ổ trục, ổ bi, xích xe", "Làm rãnh, gai trên lốp xe", "Làm đế giày có rãnh"], ans: 1 },
-        { cat: 'masat_nangluong', q: "Người đang chạy bộ, viên bi lăn trên mặt sàn mang dạng năng lượng nào?", opts: ["Thế năng hấp dẫn", "Thế năng đàn hồi", "Động năng", "Hóa năng"], ans: 2 },
-        { cat: 'masat_nangluong', q: "Kéo dãn lò xo, dây cung bị kéo dãn mang dạng năng lượng nào?", opts: ["Động năng", "Thế năng đàn hồi", "Thế năng hấp dẫn", "Quang năng"], ans: 1 },
-        { cat: 'masat_nangluong', q: "Pin, xăng dầu, thực phẩm mang dạng năng lượng nào?", opts: ["Hóa năng", "Điện năng", "Quang năng", "Năng lượng tái tạo"], ans: 0 },
-        { cat: 'masat_nangluong', q: "Năng lượng nào sau đây được coi là năng lượng tái tạo (vô hạn)?", opts: ["Than đá, dầu mỏ", "Khí thiên nhiên, xăng", "Mặt Trời, gió, thủy triều", "Pin, thực phẩm"], ans: 2 },
-        { cat: 'masat_nangluong', q: "Biện pháp nào sau đây giúp sử dụng năng lượng tiết kiệm trong trường học?", opts: ["Bật quạt, bật đèn khi không có ai trong phòng", "Tận dụng ánh sáng và thông gió tự nhiên", "Sử dụng các loại bóng đèn sợi đốt tiêu thụ nhiều điện", "Không bao giờ bảo trì thiết bị điện"], ans: 1 },
-        { cat: 'masat_nangluong', q: "Để tiết kiệm nhiên liệu trong giao thông, biện pháp nào sau đây là KHÔNG hợp lí?", opts: ["Đi bộ hoặc đi xe đạp", "Sử dụng phương tiện giao thông công cộng", "Tắt máy khi dừng đèn đỏ lâu", "Sử dụng xe cá nhân mọi lúc mọi nơi dù không cần thiết"], ans: 3 },
-
-        // === BỔ SUNG PHẦN 3: LỰC VÀ TRỌNG LƯỢNG (Bài 35, 36, 37) ===
-        { cat: 'luc', q: "Khi ném quả bóng cao su vào tường, quả bóng bật ra đồng thời bị biến dạng. Đây là ví dụ của lực làm gì?", opts: ["Chỉ làm biến dạng vật", "Chỉ làm thay đổi hướng chuyển động", "Vừa làm thay đổi hướng chuyển động, vừa làm biến dạng vật", "Không có tác dụng nào"], ans: 2 },
-        { cat: 'luc', q: "Một xe hàng có khối lượng 3 tạ. Trọng lượng của xe hàng đó là bao nhiêu?", opts: ["30 N", "300 N", "3000 N", "30000 N"], ans: 2 },
-        { cat: 'luc', q: "Tính khối lượng của cái hộp bút có trọng lượng 0,5N.", opts: ["50 g", "5 g", "500 g", "0.05 g"], ans: 0 },
-        { cat: 'luc', q: "Trong công thức P = 10.m, đơn vị của m phải là gì?", opts: ["Gam (g)", "Tấn", "Lạng", "Kilôgam (kg)"], ans: 3 },
-        { cat: 'luc', q: "Lực nào sau đây là lực tiếp xúc?", opts: ["Lực hút của Trái Đất lên quả táo", "Lực của tay đang kéo ngăn kéo tủ", "Lực hút giữa hai thanh nam châm", "Lực hấp dẫn"], ans: 1 },
-
-        // === BỔ SUNG PHẦN 4: MA SÁT VÀ NĂNG LƯỢNG (Bài 40, 41) ===
-        { cat: 'masat_nangluong', q: "Lực ma sát nghỉ xuất hiện khi nào?", opts: ["Khi vật trượt trên bề mặt vật khác", "Khi vật lăn trên bề mặt vật khác", "Ngăn cản sự chuyển động của vật khi nó tiếp xúc với bề mặt vật khác và có xu hướng chuyển động", "Khi vật đang rơi tự do"], ans: 2 },
-        { cat: 'masat_nangluong', q: "Lực ma sát nghỉ giữa đế giày và sàn nhà giúp chúng ta làm gì?", opts: ["Đi bộ không bị trượt ngã", "Làm mòn đế giày", "Đi nhanh hơn", "Làm hỏng sàn nhà"], ans: 0 },
-        { cat: 'masat_nangluong', q: "Tại sao dưới đế giày, dép hoặc lốp xe thường có các rãnh, gai?", opts: ["Để trang trí cho đẹp", "Để làm giảm ma sát", "Để làm tăng ma sát giúp bám đường tốt hơn", "Để đi êm hơn"], ans: 2 },
-        { cat: 'masat_nangluong', q: "Việc thay thế ma sát trượt bằng ma sát lăn (như lắp bánh xe dưới tủ) có tác dụng gì?", opts: ["Làm tăng lực ma sát", "Làm giảm lực ma sát giúp di chuyển dễ dàng hơn", "Không có tác dụng gì", "Làm vật nặng hơn"], ans: 1 },
-        { cat: 'masat_nangluong', q: "Năng lượng được phân loại theo nguồn gốc vật chất gồm những dạng nào?", opts: ["Động năng và Thế năng", "Năng lượng chuyển hóa toàn phần và Năng lượng tái tạo", "Điện năng và Quang năng", "Hóa năng và Nhiệt năng"], ans: 1 },
-        { cat: 'masat_nangluong', q: "Năng lượng sinh ra từ nhiên liệu hóa thạch như than đá, dầu mỏ là dạng năng lượng nào?", opts: ["Năng lượng tái tạo", "Năng lượng chuyển hóa toàn phần", "Năng lượng sạch", "Năng lượng vô hạn"], ans: 1 },
-        { cat: 'masat_nangluong', q: "Thác nước chảy từ trên cao xuống mang dạng năng lượng nào?", opts: ["Thế năng hấp dẫn", "Thế năng đàn hồi", "Hóa năng", "Điện năng"], ans: 0 },
-        { cat: 'masat_nangluong', q: "Nhiên liệu là các vật liệu khi bị đốt cháy giải phóng năng lượng dưới dạng nào?", opts: ["Chỉ dạng nhiệt", "Chỉ dạng ánh sáng", "Dạng nhiệt và ánh sáng", "Dạng điện năng"], ans: 2 },
-        { cat: 'masat_nangluong', q: "Dán khẩu hiệu, bảng nhắc tiết kiệm điện trong lớp học là biện pháp nhằm mục đích gì?", opts: ["Trang trí lớp học", "Tiết kiệm năng lượng", "Phí thời gian", "Làm đẹp bảng tin"], ans: 1 },
-        { cat: 'masat_nangluong', q: "Lựa chọn lộ trình hợp lí khi đi đường giúp tiết kiệm gì?", opts: ["Tiết kiệm điện", "Giảm tiêu hao xăng (nhiên liệu)", "Tiết kiệm nước", "Không tiết kiệm gì"], ans: 1 },
-        { cat: 'masat_nangluong', q: "Quan sát hình ảnh sau, lực đẩy vật di chuyển trên sàn xuất hiện loại ma sát nào?", img: "dayvatruontrensan.jpg", opts: ["Ma sát lăn", "Ma sát trượt", "Ma sát nghỉ", "Lực đàn hồi"], ans: 1 }
+    // 30 Câu trắc nghiệm (Đã fix lỗi chính tả và chuẩn hóa đáp án)
+    const bankMCQ = [
+        { q: "Chính quyền đô hộ bắt nhân dân ta phải nộp loại thuế nào sau đây?", opts: ["Thuế muối, thuế sắt", "Thuế cầu đường", "Thuế xuất khẩu", "Thuế du lịch"], ans: 0 },
+        { q: "Phong kiến phương Bắc đưa người Hán sang sinh sống ở nước ta nhằm mục đích gì?", opts: ["Mở rộng buôn bán", "Tăng cường giao lưu văn hóa bình đẳng", "Thực hiện chính sách đồng hóa", "Phát triển nông nghiệp"], ans: 2 },
+        { q: "Chính sách đồng hóa của phong kiến phương Bắc được thực hiện nhằm:", opts: ["Bảo tồn văn hóa Việt", "Làm mất bản sắc dân tộc", "Phát triển kinh tế", "Khuyến khích giao lưu"], ans: 1 },
+        { q: "Yếu tố văn hóa nào sau đây được nhân dân ta giữ gìn?", opts: ["Chữ Hán", "Tiếng nói dân tộc", "Phong tục Trung Hoa", "Văn hóa phương Tây"], ans: 1 },
+        { q: "Tín ngưỡng nào sau đây được giữ gìn?", opts: ["Thờ thần La Mã", "Thờ thần Hy Lạp", "Thờ cúng tổ tiên", "Thờ vua Trung Quốc"], ans: 2 },
+        { q: "Phong tục nào sau đây vẫn được bảo tồn?", opts: ["Theo lễ nghi Hán", "Mặc trang phục Hán", "Ăn trầu, nhuộm răng", "Học chữ Hán"], ans: 2 },
+        { q: "Một biểu hiện của việc giữ gìn văn hóa dân tộc là:", opts: ["Bỏ tín ngưỡng truyền thống", "Không dùng tiếng Việt", "Duy trì tín ngưỡng dân gian", "Học theo hoàn toàn văn hóa Hán"], ans: 2 },
+        { q: "Hai Bà Trưng đã phất cờ khởi nghĩa ở đâu?", opts: ["Cổ Loa", "Hát Môn", "Hoa Lư", "Phong Châu"], ans: 1 },
+        { q: "Người lãnh đạo cuộc khởi nghĩa chống quân Ngô năm 248 là ai?", opts: ["Trưng Trắc", "Trưng Nhị", "Bà Triệu", "Lý Bí"], ans: 2 },
+        { q: "Người lãnh đạo khởi nghĩa chống ách đô hộ nhà Đường vào thế kỉ VIII là ai?", opts: ["Lý Bí", "Hai Bà Trưng", "Mai Thúc Loan", "Bà Triệu"], ans: 2 },
+        { q: "Nhân dân tôn Phùng Hưng là gì?", opts: ["Mai Hắc Đế", "Lý Nam Đế", "Bố Cái Đại Vương", "Trưng Vương"], ans: 2 },
+        { q: "Người lãnh đạo cuộc khởi nghĩa năm 542 là ai?", opts: ["Bà Triệu", "Hai Bà Trưng", "Lý Bí", "Khúc Thừa Dụ"], ans: 2 },
+        { q: "Vì sao khởi nghĩa Hai Bà Trưng nhanh chóng lan rộng?", opts: ["Do kinh tế phát triển", "Do quân địch yếu", "Được nhân dân ủng hộ", "Do giao lưu văn hóa"], ans: 2 },
+        { q: "Kết quả của khởi nghĩa Lý Bí có điểm khác biệt so với các khởi nghĩa trước là:", opts: ["Không giành thắng lợi", "Không có ý nghĩa", "Thành lập được nhà nước độc lập", "Không có lãnh đạo"], ans: 2 },
+        { q: "Bộ phận của sông nơi bắt nguồn được gọi là gì?", opts: ["Trung lưu", "Hạ lưu", "Thượng lưu", "Cửa sông"], ans: 2 },
+        { q: "Đoạn sông gần biển hoặc hồ nơi sông đổ nước vào gọi là gì?", opts: ["Thượng lưu", "Trung lưu", "Hạ lưu", "Đầu nguồn"], ans: 2 },
+        { q: "Biển và đại dương chiếm khoảng bao nhiêu diện tích bề mặt Trái Đất?", opts: ["50%", "60%", "71%", "80%"], ans: 2 },
+        { q: "Đại dương lớn nhất thế giới là:", opts: ["Đại Tây Dương", "Ấn Độ Dương", "Thái Bình Dương", "Bắc Băng Dương"], ans: 2 },
+        { q: "Độ muối trung bình của nước biển là khoảng:", opts: ["15‰", "25‰", "35‰", "45‰"], ans: 2 },
+        { q: "Hiện tượng sóng biển chủ yếu do:", opts: ["Động đất", "Gió", "Núi lửa", "Mưa"], ans: 1 },
+        { q: "Thủy triều là hiện tượng:", opts: ["Nước biển nóng lên", "Nước biển đổi màu", "Nước biển dâng lên, hạ xuống", "Nước biển chảy mạnh"], ans: 2 },
+        { q: "Sóng thần thường do nguyên nhân nào gây ra?", opts: ["Gió mạnh", "Mưa lớn", "Động đất dưới đáy biển", "Nhiệt độ cao"], ans: 2 },
+        { q: "Thành phần chính của đất gồm:", opts: ["Nước và đá", "Không khí và chất vô cơ", "Chất vô cơ, hữu cơ, nước, không khí", "Chỉ có chất hữu cơ"], ans: 2 },
+        { q: "Thành phần nào của đất cung cấp chất dinh dưỡng cho cây?", opts: ["Không khí", "Nước", "Chất hữu cơ", "Cát"], ans: 2 },
+        { q: "Đá mẹ có vai trò gì trong quá trình hình thành đất?", opts: ["Không ảnh hưởng", "Cung cấp vật chất vô cơ", "Tạo độ ẩm", "Tạo không khí"], ans: 1 },
+        { q: "Nhóm đất phổ biến ở vùng nhiệt đới ẩm là:", opts: ["Đất đen", "Đất xám", "Đất đỏ vàng", "Đất băng tuyết"], ans: 2 },
+        { q: "Nhân tố khí hậu ảnh hưởng đến đất thông qua:", opts: ["Áp suất", "Nhiệt độ và lượng mưa", "Gió", "Độ cao"], ans: 1 },
+        { q: "Vì sao đất ở vùng núi thường mỏng hơn vùng đồng bằng?", opts: ["Do nhiều nước", "Do bị xói mòn mạnh", "Do nhiều sinh vật", "Do ít đá"], ans: 1 },
+        { q: "Vì sao đất phù sa thích hợp trồng cây lương thực?", opts: ["Do ít nước", "Do nhiều đá", "Do giàu chất dinh dưỡng", "Do khô"], ans: 2 },
+        { q: "Chính quyền phương Bắc đã thực hiện chính sách gì về văn hoá đối với nước ta?", opts: ["Khuyến khích phát triển văn hoá", "Đồng hoá văn hoá", "Giao lưu văn hoá", "Bảo tồn văn hoá truyền thống"], ans: 1 } // Thêm câu hỏi phụ cho chẵn 30
     ];
 
-    let currentQuiz = [];
-
-    // Hàm lấy ngẫu nhiên n phần tử từ mảng
-    function getRandomItems(arr, n) {
-        let shuffled = arr.slice(0), i = arr.length, min = i - n, temp, index;
-        while (i-- > min) {
-            index = Math.floor((i + 1) * Math.random());
-            temp = shuffled[index];
-            shuffled[index] = shuffled[i];
-            shuffled[i] = temp;
+    // 4 Bài đọc Đúng/Sai
+    const bankTF = [
+        {
+            passage: "...Tương truyền tục ăn trầu có từ thời Hùng Vương và gắn liền với câu chuyện cảm động về tình cảm anh em, vợ chồng. Từ đó tục ăn trầu đã trở thành một tập quán không thể thiếu trong cuộc sống của người dân Việt Nam. “Miếng trầu là đầu câu chuyện” giúp con người gần gũi, cởi mở với nhau hơn. Miếng trầu nhân lên niềm vui khi khách đến chơi nhà được mời trầu... Miếng trầu còn là biểu tượng cho sự thành kính của thế hệ sau với thế hệ trước qua mâm cỗ thờ cúng gia tiên... Ngày nay, tục ăn trầu và mời trầu đã không còn phổ biến như xưa nhưng trầu cau vẫn là thứ không thể thiếu trong việc giao hiếu, kết thân, lễ tế, cưới hỏi... Tục ăn trầu là dấu ấn của một phong tục tập quán mà người dân đất Việt đã lưu giữ từ ngàn đời nay...",
+            source: "Nguồn: https://baotangphunu.com",
+            questions: [
+                { text: "a) Tục ăn trầu của người Việt có từ thời Hùng Vương.", ans: "D" },
+                { text: "b) Miếng trầu chỉ có ý nghĩa trong ăn uống, không mang giá trị tinh thần.", ans: "S" },
+                { text: "c) Ngày nay, tục ăn trầu vẫn phổ biến rộng rãi như trước đây.", ans: "S" },
+                { text: "d) Tục ăn trầu góp phần thể hiện bản sắc văn hóa và truyền thống lâu đời của dân tộc Việt Nam.", ans: "D" }
+            ]
+        },
+        {
+            passage: "...Tục gói bánh chưng ngày Tết đã trở thành nét văn hóa truyền thống của dân tộc Việt Nam, được lưu truyền từ xa xưa đến tận ngày nay... Bánh chưng được làm nên từ những nguyên liệu rất gần gũi với đời sống của người nông dân như: gạo nếp, thịt lợn, đậu xanh, hành, hạt tiêu, lá dong, lạt giang... Bánh chưng hình vuông, tượng trưng cho đất, màu xanh lá dong là cỏ cây, đỗ xanh tượng trưng cho trái ngon, quả ngọt, thịt lợn đại diện cho muông thú và gạo nếp chính là văn minh lúa nước con người. Bánh chưng là biểu tượng không thể thiếu trong dịp Tết cổ truyền... Tục gói bánh chưng ngày Tết, một nét đẹp văn hóa, đã trường tồn với thời gian...",
+            source: "Nguồn: https://world.vn",
+            questions: [
+                { text: "a) Tục gói bánh chưng ngày Tết là một nét văn hóa truyền thống của dân tộc Việt Nam.", ans: "D" },
+                { text: "b) Bánh chưng có hình vuông, tượng trưng cho trời.", ans: "S" },
+                { text: "c) Bánh chưng là biểu tượng không thể thiếu trong dịp Tết cổ truyền của người Việt Nam.", ans: "D" },
+                { text: "d) Tục gói bánh chưng góp phần thể hiện bản sắc văn hóa dân tộc và truyền thống “uống nước nhớ nguồn”.", ans: "D" }
+            ]
+        },
+        {
+            passage: "...Rừng khộp là một kiểu rừng đặc trưng với các cây thuộc họ Dầu lá rộng chiếm ưu thế và chỉ có ở khu vực Đông Nam Á. Kiểu rừng thưa và thoáng này thường phân bố ở những vùng có khí hậu phân biệt thành hai mùa mưa – khô rõ rệt... Rừng khộp là nơi tập trung của nhiều loài thú của Châu Á như: hươu, nai, voi, khỉ, vượn..., trong đó có các loài thú quý hiếm của thế giới như bò xám (Bos sauveli), tê giác (Rhinoceros)... Tại Việt Nam, rừng khộp được phân bố chủ yếu ở vùng Nam Trung Bộ và Nam Bộ...",
+            source: "Nguồn: https://www.thiennhien.net",
+            questions: [
+                { text: "a) Rừng khộp là kiểu rừng đặc trưng của khu vực Đông Nam Á.", ans: "D" },
+                { text: "b) Rừng khộp thường phân bố ở nơi có khí hậu phân hóa hai mùa mưa – khô rõ rệt.", ans: "D" },
+                { text: "c) Rừng khộp không có loài động vật quý hiếm nào sinh sống.", ans: "S" },
+                { text: "d) Việc bảo vệ rừng khộp góp phần bảo tồn đa dạng sinh học và các loài động vật quý hiếm.", ans: "D" }
+            ]
+        },
+        {
+            passage: "...Rừng mưa nhiệt đới là một kiểu hệ sinh thái xuất hiện nhiều tại vĩ độ 28 độ Bắc hay Nam của đường xích đạo. Hệ sinh thái này tồn tại ở nhiệt độ trung bình khá cao và lượng mưa đáng kể. Rừng mưa có thể được tìm thấy ở Châu Á, Châu Úc, Châu Phi, Nam Mỹ, Trung Mỹ... Theo như bảng phân loại quần xã sinh vật... Rừng mưa nhiệt đới thể hiện các mức độ đa dạng sinh học rất cao. Khoảng 40% đến 75% trong tất cả các loài sinh vật đều là bản địa. Rừng mưa còn là nhà của một nửa các sinh vật sống và các loài thực vật của cả hành tinh...",
+            source: "Nguồn: https://vi.wikipedia.org",
+            questions: [
+                { text: "a) Rừng mưa nhiệt đới chỉ xuất hiện ở châu Á.", ans: "S" },
+                { text: "b) Điều kiện nhiệt độ cao và lượng mưa lớn là yếu tố hình thành rừng mưa nhiệt đới.", ans: "D" },
+                { text: "c) Rừng mưa nhiệt đới chiếm khoảng một nửa số loài sinh vật trên Trái Đất.", ans: "D" },
+                { text: "d) Rừng mưa nhiệt đới không có vai trò quan trọng đối với đa dạng sinh học toàn cầu.", ans: "S" }
+            ]
         }
-        return shuffled.slice(min);
-    }
+    ];
 
-    // Hàm xáo trộn mảng
-    function shuffleArray(arr) {
-        for (let i = arr.length - 1; i > 0; i--) {
+    // --- LOGIC ỨNG DỤNG ---
+    let currentMCQs = [];
+    let currentTF = null;
+
+    // Hàm trộn mảng ngẫu nhiên (Fisher-Yates)
+    function shuffleArray(array) {
+        let shuffled = array.slice();
+        for (let i = shuffled.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            [arr[i], arr[j]] = [arr[j], arr[i]];
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
         }
-        return arr;
+        return shuffled;
     }
 
-    function generateQuiz() {
-        // Cấu trúc phân bổ câu hỏi (Tổng 25 câu)
-        // Thực vật: 4 câu, Động vật: 4 câu, Lực: 8 câu, Ma sát & Năng lượng: 9 câu
+    function initQuiz() {
+        // Ẩn kết quả và nút làm lại
+        document.getElementById('result-container').style.display = 'none';
+        document.getElementById('btn-submit').style.display = 'block';
+        document.getElementById('btn-retry').style.display = 'none';
         
-        const qThucVat = questionBank.filter(q => q.cat === 'thucvat');
-        const qDongVat = questionBank.filter(q => q.cat === 'dongvat');
-        const qLuc = questionBank.filter(q => q.cat === 'luc');
-        const qMasatNangluong = questionBank.filter(q => q.cat === 'masat_nangluong');
+        // Lấy ngẫu nhiên 25 câu MCQ và 1 bài Đ/S
+        currentMCQs = shuffleArray(bankMCQ).slice(0, 25);
+        currentTF = shuffleArray(bankTF)[0];
 
-        let selectedQuestions = [
-            ...getRandomItems(qThucVat, 4),
-            ...getRandomItems(qDongVat, 4),
-            ...getRandomItems(qLuc, 8),
-            ...getRandomItems(qMasatNangluong, 9)
-        ];
-
-        // Xáo trộn 25 câu hỏi vừa chọn
-        currentQuiz = shuffleArray(selectedQuestions);
-        
         renderQuiz();
-        
-        // Reset UI
-        document.getElementById('result-panel').style.display = 'none';
-        document.getElementById('btn-submit').style.display = 'inline-block';
-        document.getElementById('btn-reload').style.display = 'none';
-        window.scrollTo(0, 0);
     }
 
     function renderQuiz() {
         const container = document.getElementById('quiz-container');
-        container.innerHTML = '';
+        let html = '';
 
-        currentQuiz.forEach((q, index) => {
-            const card = document.createElement('div');
-            card.className = 'question-card';
-
-            let html = `<div class="question-text">Câu ${index + 1}: ${q.q}</div>`;
+        // Phần I: Trắc nghiệm
+        html += `<div class="section-title">PHẦN I. TRẮC NGHIỆM (25 CÂU)</div>`;
+        
+        currentMCQs.forEach((mcq, index) => {
+            html += `<div class="question-card" id="mcq-card-${index}">
+                        <div class="question-text">Câu ${index + 1}: ${mcq.q}</div>
+                        <div class="options-grid">`;
             
-            if (q.img) {
-                // Hiển thị ảnh nếu có
-                html += `<img src="${q.img}" alt="Hình ảnh câu hỏi" class="question-image" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x150?text=Loi+Hinh+Anh+(${q.img})'; this.style.border='1px solid red';">`;
-            }
-
-            html += `<ul class="options-list">`;
-            
-            q.opts.forEach((opt, optIndex) => {
+            mcq.opts.forEach((opt, oIndex) => {
+                const labelArr = ['A', 'B', 'C', 'D'];
                 html += `
-                    <li class="option-item">
-                        <label class="option-label" id="label-q${index}-opt${optIndex}">
-                            <input type="radio" name="q${index}" value="${optIndex}">
-                            ${opt}
-                        </label>
-                    </li>
+                    <label class="option-label" id="label-mcq-${index}-${oIndex}">
+                        <input type="radio" name="mcq-${index}" value="${oIndex}">
+                        <span><b>${labelArr[oIndex]}.</b> ${opt}</span>
+                    </label>
                 `;
             });
-            
-            html += `</ul>`;
-            card.innerHTML = html;
-            container.appendChild(card);
+            html += `</div></div>`;
         });
+
+        // Phần II: Đúng/Sai
+        html += `<div class="section-title">PHẦN II. TRẮC NGHIỆM ĐÚNG/SAI (1 BÀI ĐỌC)</div>`;
+        html += `<div class="question-card" id="tf-card">
+                    <div class="passage-text">
+                        "${currentTF.passage}"<br>
+                        <small><i>${currentTF.source}</i></small>
+                    </div>
+                    <p class="question-text">Đọc đoạn thông tin trên và chọn Đúng (Đ) hoặc Sai (S) cho các phát biểu sau:</p>
+                    <table class="tf-table">
+                        <thead>
+                            <tr>
+                                <th>Phát biểu</th>
+                                <th width="80px" class="center">Đúng</th>
+                                <th width="80px" class="center">Sai</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+        
+        currentTF.questions.forEach((q, qIndex) => {
+            html += `
+                <tr id="tf-row-${qIndex}">
+                    <td>${q.text}</td>
+                    <td class="center">
+                        <input type="radio" name="tf-${qIndex}" value="D">
+                    </td>
+                    <td class="center">
+                        <input type="radio" name="tf-${qIndex}" value="S">
+                    </td>
+                </tr>
+            `;
+        });
+        
+        html += `</tbody></table></div>`;
+
+        container.innerHTML = html;
+        window.scrollTo(0, 0);
     }
 
     function submitQuiz() {
-        let score = 0;
-        let answered = 0;
+        let scoreMCQ = 0;
+        let scoreTF = 0;
+        let isAllAnswered = true;
 
-        currentQuiz.forEach((q, index) => {
-            const selectedOpt = document.querySelector(`input[name="q${index}"]:checked`);
-            const labels = document.querySelectorAll(`input[name="q${index}"]`);
+        // Chấm điểm Trắc nghiệm
+        currentMCQs.forEach((mcq, index) => {
+            const selected = document.querySelector(`input[name="mcq-${index}"]:checked`);
+            if (!selected) isAllAnswered = false;
             
-            // Khóa không cho chọn lại
-            labels.forEach(radio => {
-                radio.closest('.option-label').classList.add('disabled');
-            });
+            // Highlight đáp án đúng
+            const correctLabel = document.getElementById(`label-mcq-${index}-${mcq.ans}`);
+            correctLabel.classList.add('correct-answer');
 
-            if (selectedOpt) {
-                answered++;
-                const selectedVal = parseInt(selectedOpt.value);
-                
-                if (selectedVal === q.ans) {
-                    score++;
-                    document.getElementById(`label-q${index}-opt${selectedVal}`).classList.add('correct');
+            if (selected) {
+                const val = parseInt(selected.value);
+                if (val === mcq.ans) {
+                    scoreMCQ++;
                 } else {
-                    document.getElementById(`label-q${index}-opt${selectedVal}`).classList.add('wrong');
-                    // Hiện đáp án đúng
-                    document.getElementById(`label-q${index}-opt${q.ans}`).classList.add('correct');
+                    const wrongLabel = document.getElementById(`label-mcq-${index}-${val}`);
+                    wrongLabel.classList.add('incorrect-answer');
                 }
-            } else {
-                // Nếu chưa chọn cũng hiện đáp án đúng
-                document.getElementById(`label-q${index}-opt${q.ans}`).classList.add('correct');
             }
         });
 
-        // Cảnh báo nếu chưa làm hết
-        if (answered < currentQuiz.length) {
-            alert(`Bạn mới làm ${answered}/${currentQuiz.length} câu. Các câu chưa làm đã được hiển thị đáp án đúng.`);
+        // Chấm điểm Đúng/Sai
+        currentTF.questions.forEach((q, qIndex) => {
+            const selected = document.querySelector(`input[name="tf-${qIndex}"]:checked`);
+            if (!selected) isAllAnswered = false;
+
+            const row = document.getElementById(`tf-row-${qIndex}`);
+            
+            if (selected) {
+                if (selected.value === q.ans) {
+                    scoreTF++;
+                    row.classList.add('correct-answer');
+                } else {
+                    row.classList.add('incorrect-answer');
+                }
+            } else {
+                 row.classList.add('incorrect-answer'); // Chưa làm tính là sai
+            }
+            
+            // Ghi chú đáp án đúng vào cuối câu
+            row.cells[0].innerHTML += ` <span style="color:#16a34a; font-weight:bold;">(Đáp án: ${q.ans})</span>`;
+        });
+
+        if (!isAllAnswered) {
+            const confirmSubmit = confirm("Bạn chưa trả lời hết các câu hỏi. Bạn có chắc chắn muốn nộp bài?");
+            if (!confirmSubmit) return;
         }
 
-        const resultPanel = document.getElementById('result-panel');
-        resultPanel.innerHTML = `Bạn đã đúng ${score} / ${currentQuiz.length} câu!<br>Điểm số: ${((score / currentQuiz.length) * 10).toFixed(1)} điểm`;
-        resultPanel.style.display = 'block';
+        // Hiển thị kết quả
+        document.getElementById('result-container').style.display = 'block';
+        document.getElementById('result-text').innerHTML = `
+            Trắc nghiệm: ${scoreMCQ}/25 câu <br>
+            Đúng/Sai: ${scoreTF}/4 ý
+        `;
 
-        // Đổi nút
+        // Đổi trạng thái nút
         document.getElementById('btn-submit').style.display = 'none';
-        document.getElementById('btn-reload').style.display = 'inline-block';
+        document.getElementById('btn-retry').style.display = 'block';
         
-        // Cuộn xuống kết quả
-        resultPanel.scrollIntoView({ behavior: 'smooth' });
+        // Vô hiệu hóa inputs
+        const inputs = document.querySelectorAll('input[type="radio"]');
+        inputs.forEach(input => input.disabled = true);
+
+        // Cuộn lên xem kết quả
+        document.getElementById('result-container').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Khởi tạo đề khi tải trang
-    window.onload = generateQuiz;
+    // Khởi tạo app lần đầu
+    window.onload = initQuiz;
 </script>
 
 </body>

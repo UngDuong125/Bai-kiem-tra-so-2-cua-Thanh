@@ -1,1 +1,0 @@
-# Bai-kiem-tra-so-2-cua-Thanh
